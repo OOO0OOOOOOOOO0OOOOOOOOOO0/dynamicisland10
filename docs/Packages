@@ -1,0 +1,17 @@
+Package: com.claude.dynamicisland10
+Name: Dynamic Island (iOS 10)
+Version: 2.0.0
+Architecture: iphoneos-arm
+Description: Dynamic Island for iOS 10: live stopwatch, music player with waveform, split island, charging, silent switch, unlock animation, tap to expand, black or glass style.
+Maintainer: OOO0OOOOOOOOO0OOOOOOOOOO0
+Author: OOO0OOOOOOOOO0OOOOOOOOOO0
+Section: Tweaks
+Depends: mobilesubstrate, firmware (>= 10.0)
+Depiction: https://ooo0ooooooooo0oooooooooo0.github.io/dynamicisland10/depiction/
+Homepage: https://ooo0ooooooooo0oooooooooo0.github.io/dynamicisland10/
+Filename: ./debs/com.claude.dynamicisland10_2.0.0_iphoneos-arm.deb
+Size: 34744
+MD5sum: 749d872420b528c8fad12eb9bf4f7c3d
+SHA1: c56d314846b5d57a5acfefeab52bab7d53928746
+SHA256: 523927533b660ff9779a5b24096afda48cd7f0da1bb3b0541598a0f60a9a46c5
+
