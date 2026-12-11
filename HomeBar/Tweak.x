@@ -418,9 +418,9 @@ typedef NS_ENUM(NSInteger, HBContext) { HBContextApp, HBContextHome, HBContextLo
     if (!_tracking || _switcherFired) return;
     _switcherFired = YES;
     [_forward removeAllObjects];
-    HBLog(@"hold -> app switcher");
-    BOOL ok = HBOpenSwitcher();
-    if (!ok) HBGoHome();
+    // The switcher opens when the finger lifts: opened while the finger is still down,
+    // lifting it closed the switcher again (seen in the device log).
+    HBLog(@"hold -> app switcher on release");
     CGSize S = [UIScreen mainScreen].bounds.size;
     [self _finishCardWithAnimations:^{
         self->_cardShadow.transform = CGAffineTransformMakeScale(0.6, 0.6);
@@ -433,7 +433,12 @@ typedef NS_ENUM(NSInteger, HBContext) { HBContextApp, HBContextHome, HBContextLo
     [NSObject cancelPreviousPerformRequestsWithTarget:self selector:@selector(_holdCheck) object:nil];
     _tracking = NO;
     [self _resetBar];
-    if (_switcherFired) return;
+    if (_switcherFired) {
+        dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.05 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+            if (!HBOpenSwitcher()) HBGoHome();
+        });
+        return;
+    }
     CGPoint t = [self _interfaceVector:[g translationInView:nil]];
     CGPoint v = [self _interfaceVector:[g velocityInView:nil]];
     CGFloat p = -t.y;

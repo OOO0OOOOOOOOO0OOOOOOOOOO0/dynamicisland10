@@ -8,6 +8,9 @@ Une Dynamic Island animée pour les iPhone 64 bits sous **iOS 10** (jailbreak + 
 
 > Astuce : l'adresse mélange des « o » et des zéros. Ouvrez le site dans Safari sur l'iPhone et utilisez le bouton « Ajouter à Cydia » ou « Copier » plutôt que de la taper.
 
+
+**iOS 26 Pack** : tous les tweaks en une seule installation. Ajoutez la source https://ooo0ooooooooo0oooooooooo0.github.io/dynamicisland10/ dans Cydia et installez « iOS 26 Pack ». Les .deb sont aussi joints aux [releases](https://github.com/OOO0OOOOOOOOO0OOOOOOOOOO0/dynamicisland10/releases).
+
 ## Fonctions
 
 - **Chronomètre en direct** : lancé dans l'app Horloge, le temps défile dans l'île, partout (même sur l'écran verrouillé). Pause et remise à zéro sont détectées.

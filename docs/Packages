@@ -51,7 +51,7 @@ SHA256: 4e0c253107064b62f3acc31df58565545ce70e129e48a3c871d6058cfaf52b33
 
 Package: com.claude.homebar
 Name: Home Bar (iOS 10)
-Version: 1.0.3
+Version: 1.0.4
 Architecture: iphoneos-arm
 Description: iPhone X home indicator on iOS 10: swipe up on the bar to go home, swipe up and hold for the app switcher, swipe sideways to switch apps. Works in apps, on the home screen and on the lock screen.
 Maintainer: OOO0OOOOOOOOO0OOOOOOOOOO0
@@ -60,11 +60,11 @@ Section: Tweaks
 Depends: mobilesubstrate, firmware (>= 10.0), com.claude.moderngestures (>= 2.1.0)
 Depiction: https://ooo0ooooooooo0oooooooooo0.github.io/dynamicisland10/depiction/HomeBar/
 Homepage: https://ooo0ooooooooo0oooooooooo0.github.io/dynamicisland10/
-Filename: ./debs/com.claude.homebar_1.0.3_iphoneos-arm.deb
-Size: 14270
-MD5sum: add3ee9d196d3c96058175124fabb26a
-SHA1: b60ae7b162dee16ed5c091c3c67198b7a9b096b4
-SHA256: 26a0835357a0435bfdc2f8fa890a364042955f1ee32410a4c660c360c6d974dc
+Filename: ./debs/com.claude.homebar_1.0.4_iphoneos-arm.deb
+Size: 14344
+MD5sum: f10afd552b3f6a80f043caa5dce12eb0
+SHA1: 90578be784f74331a589f8d1f638d88265f4f8c9
+SHA256: 8330ca61f1330174214b18b1dc28d15a54d2dca6e0e7e1dbc3e7fb14853181ea
 
 Package: com.claude.ios26pack
 Name: iOS 26 Pack (iOS 10)

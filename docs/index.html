@@ -3,570 +3,628 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Dynamic Island 10 — la Dynamic Island sur iOS 10</title>
-<meta name="description" content="Tweak jailbreak qui apporte une Dynamic Island animée à iOS 10 : chronomètre en direct, lecteur musical, charge, mode silencieux, déverrouillage, style noir ou verre.">
-<meta name="theme-color" content="#06070b">
+<title>iOS 26 Pack pour iOS 10 : les gestes et le style des iPhone récents sur un iPhone 5s</title>
+<meta name="description" content="Sept tweaks jailbreak pour iOS 10 en un seul paquet Cydia : Dynamic Island, Centre de contrôle moderne, Home Bar, dock en verre, nouvel écran verrouillé, volume en pilule, pourcentage de batterie.">
+<meta name="theme-color" content="#eef0f5">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="CydiaIcon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #06070b;
-    --panel: rgba(255,255,255,0.045);
-    --line: rgba(255,255,255,0.09);
-    --text: #f5f5f7;
-    --dim: #9a9aa2;
-    --orange: #ff9f0a;
-    --green: #30d158;
-    --red: #ff453a;
-    --blue: #0a84ff;
-    --spring: cubic-bezier(.3,1.32,.52,1);
-    --k: 1;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { -webkit-text-size-adjust: 100%; }
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    line-height: 1.55;
-    -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
-  }
-  a { color: inherit; }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+/* Written for Safari 10 too (the iPhone that installs the pack): no flex gap,
+   no inset, no clamp(), no aspect-ratio. */
+:root {
+  --mist: #eef0f5;      /* page: grouped background */
+  --paper: #ffffff;     /* grouped lists */
+  --ink: #15171d;
+  --muted: #6b7080;
+  --hair: #d9dce4;
+  --on: #2fb552;        /* switch on: the one action colour */
+  --focus: #2f6bff;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--mist); color: var(--ink);
+  font-family: "Archivo", -apple-system, "Helvetica Neue", Arial, sans-serif;
+  font-size: 17px; line-height: 1.5; -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+:focus { outline: 3px solid var(--focus); outline-offset: 2px; }
+.wrap { max-width: 1060px; margin: 0 auto; padding: 0 22px; }
 
-  /* ---------- nav ---------- */
-  nav { position: sticky; top: 0; z-index: 20; background: rgba(6,7,11,0.72);
-        -webkit-backdrop-filter: saturate(160%) blur(18px); backdrop-filter: saturate(160%) blur(18px);
-        border-bottom: 1px solid var(--line); }
-  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 54px; }
-  .brand { display: flex; align-items: center; font-weight: 650; letter-spacing: -0.01em; text-decoration: none; }
-  .brand i { display: inline-block; width: 30px; height: 11px; border-radius: 6px; background: #000;
-             box-shadow: 0 0 0 1px rgba(255,255,255,.22); margin-right: 10px; position: relative; }
-  .brand i:after { content: ""; position: absolute; left: 4px; top: 3px; width: 5px; height: 5px; border-radius: 50%; background: var(--orange); }
-  nav ul { list-style: none; display: flex; }
-  nav li { margin-left: 22px; }
-  nav li a { text-decoration: none; color: var(--dim); font-size: 14px; }
-  nav li a:hover { color: var(--text); }
-  @media (max-width: 640px) { nav ul { display: none; } }
+/* ---------- top bar ---------- */
+.top { padding: 18px 0; }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; }
+.mark { display: flex; align-items: center; text-decoration: none; font-weight: 700; font-stretch: 112%; }
+.mark img { width: 30px; height: 30px; border-radius: 7px; margin-right: 10px; }
+.top nav a { text-decoration: none; color: var(--muted); margin-left: 22px; font-size: 15px; }
+.top nav a:hover { color: var(--ink); }
 
-  /* ---------- hero ---------- */
-  .hero { padding: 56px 0 40px; position: relative; }
-  .hero:before { content: ""; position: absolute; left: 50%; top: -120px; width: 900px; height: 600px; margin-left: -450px;
-                 background: radial-gradient(closest-side, rgba(255,159,10,.16), rgba(10,132,255,.08) 55%, transparent);
-                 pointer-events: none; }
-  .hero .wrap { display: flex; align-items: center; justify-content: space-between; position: relative; }
-  .hero-text { max-width: 470px; margin-right: 40px; }
-  .eyebrow { display: inline-block; font-size: 12.5px; font-weight: 600; color: var(--orange); letter-spacing: .04em;
-             text-transform: uppercase; margin-bottom: 14px; }
-  h1 { font-size: 54px; line-height: 1.02; letter-spacing: -0.035em; font-weight: 750; margin-bottom: 18px; }
-  h1 span { color: var(--dim); }
-  .lead { font-size: 18.5px; color: #c7c7cc; margin-bottom: 28px; }
-  .cta { display: flex; flex-wrap: wrap; align-items: center; }
-  .btn { display: inline-flex; align-items: center; justify-content: center; height: 46px; padding: 0 22px; border-radius: 23px;
-         font-weight: 600; font-size: 15.5px; text-decoration: none; border: 0; cursor: pointer; margin: 0 12px 12px 0;
-         transition: transform .25s var(--spring), background .2s; font-family: inherit; }
-  .btn:active { transform: scale(.96); }
-  .btn.primary { background: var(--text); color: #000; }
-  .btn.ghost { background: rgba(255,255,255,.08); color: var(--text); box-shadow: inset 0 0 0 1px var(--line); }
-  .btn.ghost:hover { background: rgba(255,255,255,.13); }
-  .meta { font-size: 13px; color: var(--dim); margin-top: 6px; }
-  @media (max-width: 860px) {
-    .hero .wrap { flex-direction: column; }
-    .hero-text { margin: 0 0 36px; text-align: center; }
-    .cta { justify-content: center; }
-    h1 { font-size: 40px; }
-  }
+/* ---------- hero ---------- */
+.hero { padding: 26px 0 70px; }
+.hero .wrap { display: flex; align-items: flex-start; }
+.pitch { -webkit-flex: 1; flex: 1; padding-right: 40px; }
+h1 {
+  font-stretch: 125%; font-weight: 850; letter-spacing: -0.03em;
+  font-size: 62px; line-height: 0.98; margin: 18px 0 22px;
+}
+.lead { font-size: 19px; color: #3c404c; max-width: 30em; }
+.lead + .lead { margin-top: 10px; }
 
-  /* ---------- phone ---------- */
-  .stage { display: flex; flex-direction: column; align-items: center; }
-  .phone { width: 300px; padding: 15px; border-radius: 46px; background: linear-gradient(160deg,#2c2d33,#111215);
-           box-shadow: 0 0 0 1px rgba(255,255,255,.08) inset, 0 40px 80px rgba(0,0,0,.55); position: relative; }
-  .screen { position: relative; width: 270px; height: 480px; border-radius: 32px; overflow: hidden;
-            background: radial-gradient(120% 80% at 10% 0%, #3b2f8f 0%, transparent 60%),
-                        radial-gradient(90% 70% at 100% 100%, #c1440e 0%, transparent 60%),
-                        linear-gradient(170deg, #1b1f4a, #0b0c18 70%);
-            --k: .84375; -webkit-user-select: none; user-select: none; }
-  .sb { position: absolute; top: 0; left: 0; right: 0; height: 17px; font-size: 10.5px; font-weight: 600; color: #fff;
-        display: flex; justify-content: space-between; align-items: center; padding: 0 11px; opacity: .9; }
-  .grid { position: absolute; left: 0; right: 0; top: 64px; display: flex; flex-wrap: wrap; padding: 0 14px; }
-  .app { width: 25%; display: flex; flex-direction: column; align-items: center; margin-bottom: 18px; }
-  .app b { width: 46px; height: 46px; border-radius: 11px; display: block; box-shadow: inset 0 0 0 .5px rgba(255,255,255,.2); }
-  .app s { text-decoration: none; font-size: 9px; color: rgba(255,255,255,.85); margin-top: 4px; }
-  .dock { position: absolute; left: 8px; right: 8px; bottom: 8px; height: 72px; border-radius: 22px;
-          background: rgba(255,255,255,.16); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
-          display: flex; justify-content: space-around; align-items: center; padding: 0 6px; }
-  .dock b { width: 46px; height: 46px; border-radius: 11px; display: block; }
+/* the pack, as an iOS settings list */
+.group { background: var(--paper); border-radius: 14px; overflow: hidden; margin-top: 28px; max-width: 520px; }
+.group-title { font-size: 14px; color: var(--muted); margin: 30px 0 -20px 16px; }
+.row {
+  display: flex; align-items: center; width: 100%; text-align: left;
+  background: none; border: 0; font: inherit; color: inherit;
+  padding: 11px 16px; position: relative; cursor: pointer;
+}
+.row + .row:before { content: ""; position: absolute; left: 58px; right: 0; top: 0; height: 1px; background: var(--hair); }
+.row .ico {
+  width: 30px; height: 30px; border-radius: 7px; margin-right: 12px; -webkit-flex: none; flex: none;
+  display: flex; align-items: center; justify-content: center; color: #fff;
+}
+.row .txt { -webkit-flex: 1; flex: 1; min-width: 0; padding-right: 12px; }
+.row .txt b { display: block; font-weight: 600; font-size: 16px; }
+.row .txt small { display: block; color: var(--muted); font-size: 13.5px; line-height: 1.35; }
+.row.master .txt b { font-weight: 800; font-stretch: 112%; }
+.switch {
+  -webkit-flex: none; flex: none; width: 51px; height: 31px; border-radius: 16px;
+  background: #e3e5ea; position: relative; transition: background .25s;
+}
+.switch:after {
+  content: ""; position: absolute; top: 2px; left: 2px; width: 27px; height: 27px; border-radius: 50%;
+  background: #fff; box-shadow: 0 2px 4px rgba(0,0,0,.2); transition: transform .3s cubic-bezier(.3,1.4,.6,1);
+}
+[aria-checked="true"] .switch { background: var(--on); }
+[aria-checked="true"] .switch:after { -webkit-transform: translateX(20px); transform: translateX(20px); }
 
-  /* ---------- the island (demo) ---------- */
-  .island, .bubble { position: absolute; top: 2px; background: #000; overflow: hidden; z-index: 5;
-                     transition: left .55s var(--spring), width .55s var(--spring), height .55s var(--spring),
-                                 border-radius .55s var(--spring), opacity .35s, transform .5s var(--spring); }
-  .island { cursor: pointer; -webkit-tap-highlight-color: transparent; }
-  .glass .island, .glass .bubble { background: rgba(28,28,32,.55); -webkit-backdrop-filter: blur(16px) saturate(150%);
-                                   backdrop-filter: blur(16px) saturate(150%); box-shadow: inset 0 0 0 1px rgba(255,255,255,.22); }
-  .glass .island:before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 50%; background: rgba(255,255,255,.07); }
-  .island.pulse { -webkit-animation: pulse .5s ease-out; animation: pulse .5s ease-out; }
-  @-webkit-keyframes pulse { 35% { -webkit-transform: scale(1.075); } 72% { -webkit-transform: scale(.985); } }
-  @keyframes pulse { 35% { transform: scale(1.075); } 72% { transform: scale(.985); } }
+.actions { margin-top: 26px; }
+.btn {
+  display: inline-block; text-decoration: none; font-weight: 700; font-size: 16px;
+  padding: 14px 22px; border-radius: 14px; margin: 0 10px 10px 0;
+}
+.btn.go { background: var(--ink); color: #fff; }
+.btn.soft { background: var(--paper); color: var(--ink); }
+.small { font-size: 14px; color: var(--muted); }
 
-  .g { position: absolute; top: 0; left: 0; right: 0; bottom: 0; opacity: 0; transform: scale(.86);
-       transition: opacity .22s, transform .45s var(--spring); pointer-events: none; }
-  .g.on { opacity: 1; transform: none; transition-delay: .07s; pointer-events: auto; }
-  .row { display: flex; align-items: center; justify-content: space-between; height: 100%;
-         padding: 0 calc(11px * var(--k)); }
-  .ic { display: block; }
-  .t { font-weight: 600; font-size: calc(14px * var(--k)); font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .eq { display: flex; align-items: center; justify-content: space-between; width: calc(18px * var(--k)); height: calc(13px * var(--k)); }
-  .eq i { display: block; width: 14%; height: 100%; border-radius: 3px; background: var(--eq, #fff);
-          -webkit-animation: eq .42s ease-in-out infinite alternate; animation: eq .42s ease-in-out infinite alternate; }
-  .eq i:nth-child(2) { -webkit-animation-duration: .31s; animation-duration: .31s; }
-  .eq i:nth-child(3) { -webkit-animation-duration: .47s; animation-duration: .47s; }
-  .eq i:nth-child(4) { -webkit-animation-duration: .36s; animation-duration: .36s; }
-  .paused .eq i { -webkit-animation-play-state: paused; animation-play-state: paused; }
-  @-webkit-keyframes eq { from { -webkit-transform: scaleY(.28); } to { -webkit-transform: scaleY(1); } }
-  @keyframes eq { from { transform: scaleY(.28); } to { transform: scaleY(1); } }
-  .art { border-radius: calc(5px * var(--k)); background: linear-gradient(135deg, #ff6b6b, #ff9f0a 55%, #ffd166); }
-  .lock-shackle { transition: transform .5s cubic-bezier(.3,1.8,.5,1); }
-  .unlocked .lock-shackle { transform: translateY(-16px); }
+/* ---------- the iPhone 5s ---------- */
+.device { -webkit-flex: none; flex: none; width: 340px; position: -webkit-sticky; position: sticky; top: 20px; }
+.body5s {
+  width: 340px; padding: 74px 20px 92px; border-radius: 54px; position: relative;
+  background: linear-gradient(160deg, #f7f7f9, #d9dbe1);
+  box-shadow: inset 0 0 0 2px #c9ccd4, inset 0 0 0 7px #eceef2, 0 30px 60px -30px rgba(30,35,60,.45);
+}
+.body5s:before { /* speaker */
+  content: ""; position: absolute; top: 36px; left: 50%; width: 52px; height: 6px; margin-left: -26px;
+  border-radius: 3px; background: #b9bcc5;
+}
+.body5s:after { /* camera */
+  content: ""; position: absolute; top: 34px; left: 50%; margin-left: -60px; width: 10px; height: 10px;
+  border-radius: 50%; background: #9ea2ad;
+}
+.homebtn {
+  position: absolute; bottom: 20px; left: 50%; width: 56px; height: 56px; margin-left: -28px;
+  border-radius: 50%; background: #f1f2f5; box-shadow: inset 0 0 0 3px #c8ccd5, inset 0 0 0 5px #f1f2f5, inset 0 0 0 6px #d5d8df;
+}
+.screen {
+  width: 300px; height: 533px; position: relative; overflow: hidden; border-radius: 3px; background: #0d1020;
+  color: #fff; font-family: -apple-system, "Helvetica Neue", Arial, sans-serif;
+}
+.wall {
+  position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+  background:
+    radial-gradient(circle at 20% 15%, rgba(120,200,255,.85), rgba(120,200,255,0) 45%),
+    radial-gradient(circle at 85% 75%, rgba(255,150,90,.9), rgba(255,150,90,0) 50%),
+    linear-gradient(165deg, #2742c9 0%, #6a3fd8 48%, #d0507a 100%);
+}
+.layer { position: absolute; top: 0; left: 0; right: 0; bottom: 0; transition: opacity .35s, -webkit-transform .45s, transform .45s; }
 
-  .exp { padding: calc(15px * var(--k)) calc(18px * var(--k)); height: 100%; position: relative; }
-  .exp h4 { font-size: calc(15px * var(--k)); font-weight: 600; }
-  .exp small { display: block; font-size: calc(12px * var(--k)); color: var(--dim); font-weight: 500; }
-  .big { position: absolute; right: calc(18px * var(--k)); top: 50%; margin-top: calc(-21px * var(--k));
-         font-size: calc(36px * var(--k)); font-weight: 300; font-variant-numeric: tabular-nums; color: var(--orange); }
-  .pillbtn { position: absolute; left: calc(18px * var(--k)); bottom: calc(14px * var(--k)); height: calc(26px * var(--k));
-             padding: 0 calc(16px * var(--k)); border-radius: 20px; font-size: calc(13px * var(--k)); font-weight: 600;
-             color: var(--orange); background: rgba(255,159,10,.2); display: flex; align-items: center; }
-  .player { display: flex; align-items: center; }
-  .player .art { width: calc(56px * var(--k)); height: calc(56px * var(--k)); border-radius: calc(12px * var(--k)); flex: none; margin-right: calc(12px * var(--k)); }
-  .player .eq { position: absolute; right: calc(20px * var(--k)); top: calc(28px * var(--k)); width: calc(22px * var(--k)); height: calc(17px * var(--k)); }
-  .controls { position: absolute; left: 0; right: 0; bottom: calc(18px * var(--k)); display: flex; justify-content: center; align-items: center; }
-  .controls svg { margin: 0 calc(26px * var(--k)); }
+/* status bar */
+.sb { position: absolute; top: 0; left: 0; right: 0; height: 20px; font-size: 11px; font-weight: 600; z-index: 6; }
+.sb .l { position: absolute; left: 6px; top: 3px; letter-spacing: .5px; }
+.sb .c { position: absolute; left: 0; right: 0; top: 3px; text-align: center; transition: opacity .3s; }
+.sb .r { position: absolute; right: 6px; top: 3px; display: flex; align-items: center; }
+.batt { width: 23px; height: 11px; border: 1px solid rgba(255,255,255,.9); border-radius: 3px; position: relative; margin-left: 4px; }
+.batt i { position: absolute; left: 1px; top: 1px; bottom: 1px; width: 16px; background: #fff; border-radius: 1px; transition: opacity .3s; }
+.batt:after { content: ""; position: absolute; right: -3px; top: 3px; width: 2px; height: 4px; background: rgba(255,255,255,.9); border-radius: 0 1px 1px 0; }
+.batt span { position: absolute; left: 0; right: 0; top: -1px; text-align: center; font-size: 8.5px; font-weight: 800; color: #15171d; opacity: 0; transition: opacity .3s; }
+.pct { transition: opacity .3s; }
+.t-battery .batt { background: #fff; }
+.t-battery .batt i { opacity: 0; }
+.t-battery .batt span { opacity: 1; }
+.t-battery .pct { opacity: 0; }
 
-  .demo-buttons { display: flex; flex-wrap: wrap; justify-content: center; max-width: 380px; margin-top: 22px; }
-  .chip { font: 600 13px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: var(--text);
-          background: rgba(255,255,255,.07); border: 0; box-shadow: inset 0 0 0 1px var(--line); border-radius: 16px;
-          height: 32px; padding: 0 13px; margin: 0 4px 8px; cursor: pointer; transition: background .2s, transform .25s var(--spring); }
-  .chip:hover { background: rgba(255,255,255,.12); }
-  .chip:active { transform: scale(.95); }
-  .chip.sel { background: var(--text); color: #000; }
-  .hint { font-size: 12.5px; color: var(--dim); margin-top: 4px; text-align: center; }
+/* dynamic island */
+.island {
+  position: absolute; top: 4px; left: 50%; width: 98px; height: 26px; margin-left: -49px; border-radius: 13px;
+  background: #000; z-index: 7; opacity: 0; -webkit-transform: scale(.4); transform: scale(.4);
+  transition: opacity .3s, -webkit-transform .5s cubic-bezier(.3,1.5,.5,1), transform .5s cubic-bezier(.3,1.5,.5,1);
+}
+.island:after { content: ""; position: absolute; right: 10px; top: 9px; width: 8px; height: 8px; border-radius: 50%; background: #1c2236; }
+.t-island .island { opacity: 1; -webkit-transform: none; transform: none; }
+.t-island .sb .c { opacity: 0; }
+.t-island .sb { top: 6px; }
 
-  /* ---------- sections ---------- */
-  section { padding: 70px 0; border-top: 1px solid var(--line); }
-  h2 { font-size: 36px; letter-spacing: -0.025em; line-height: 1.1; margin-bottom: 12px; font-weight: 720; }
-  .sub { color: var(--dim); font-size: 17px; max-width: 620px; margin-bottom: 36px; }
-  .cards { display: flex; flex-wrap: wrap; margin: 0 -8px; }
-  .card { width: calc(33.333% - 16px); margin: 0 8px 16px; background: var(--panel); border: 1px solid var(--line);
-          border-radius: 20px; padding: 22px; }
-  .card h3 { font-size: 17px; margin: 12px 0 6px; letter-spacing: -0.01em; }
-  .card p { color: var(--dim); font-size: 14.5px; }
-  .card .glyph { width: 38px; height: 38px; border-radius: 11px; display: flex; align-items: center; justify-content: center; background: #000; box-shadow: inset 0 0 0 1px var(--line); }
-  @media (max-width: 860px) { .card { width: calc(50% - 16px); } }
-  @media (max-width: 560px) { .card { width: calc(100% - 16px); } h2 { font-size: 29px; } }
+/* home screen */
+.apps { position: absolute; top: 30px; left: 9px; right: 9px; }
+.app { float: left; width: 25%; height: 80px; text-align: center; }
+.app b { display: block; width: 52px; height: 52px; border-radius: 12px; margin: 0 auto 4px; }
+.app s { text-decoration: none; font-size: 10px; display: block; text-shadow: 0 1px 2px rgba(0,0,0,.3); }
+.dock {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 86px; padding: 8px 9px 0;
+  background: rgba(220,225,240,.32); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  transition: all .45s cubic-bezier(.3,1.25,.5,1);
+}
+.dock .app { height: auto; }
+.t-dock .dock {
+  left: 10px; right: 10px; bottom: 12px; height: 74px; padding-top: 11px; border-radius: 26px;
+  background: rgba(255,255,255,.2); box-shadow: inset 0 0 0 1px rgba(255,255,255,.55), 0 10px 25px -10px rgba(0,0,0,.35);
+}
+.t-dock .dock s { opacity: 0; }
+.t-dock.t-homebar .dock { bottom: 20px; }
 
-  .steps { counter-reset: s; list-style: none; max-width: 700px; }
-  .steps li { position: relative; padding: 0 0 22px 52px; }
-  .steps li:before { counter-increment: s; content: counter(s); position: absolute; left: 0; top: -2px; width: 34px; height: 34px;
-                     border-radius: 50%; background: rgba(255,255,255,.08); box-shadow: inset 0 0 0 1px var(--line);
-                     display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 15px; }
-  .steps b { display: block; font-size: 16.5px; }
-  .steps span { color: var(--dim); font-size: 15px; }
-  .source { display: flex; align-items: center; background: #000; border: 1px solid var(--line); border-radius: 14px;
-            padding: 6px 6px 6px 16px; margin: 10px 0 4px; max-width: 560px; }
-  .source input { flex: 1; min-width: 0; background: transparent; border: 0; color: var(--text); font: 500 14px ui-monospace, Menlo, monospace; outline: none; }
-  .source button { height: 34px; padding: 0 14px; border-radius: 10px; border: 0; background: rgba(255,255,255,.1); color: var(--text); font: 600 13px -apple-system, sans-serif; cursor: pointer; }
+/* home bar */
+.hbar {
+  position: absolute; bottom: 6px; left: 50%; width: 112px; height: 4px; margin-left: -56px; border-radius: 2px;
+  background: #fff; z-index: 8; opacity: 0; -webkit-transform: translateY(8px); transform: translateY(8px); transition: all .35s;
+}
+.t-homebar .hbar { opacity: 1; -webkit-transform: none; transform: none; }
 
-  .tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; padding: 3px 8px; border-radius: 8px; margin-top: 10px; }
-  .easy { background: rgba(48,209,88,.15); color: var(--green); }
-  .mid  { background: rgba(255,159,10,.15); color: var(--orange); }
-  .hard { background: rgba(255,69,58,.15); color: var(--red); }
+/* volume pill */
+.vol {
+  position: absolute; left: 6px; top: 108px; width: 8px; height: 76px; border-radius: 4px; overflow: hidden; z-index: 8;
+  background: rgba(255,255,255,.28); box-shadow: inset 0 0 0 1px rgba(255,255,255,.5);
+  opacity: 0; -webkit-transform: translateX(-14px); transform: translateX(-14px); transition: all .4s cubic-bezier(.3,1.4,.5,1);
+}
+.vol i { position: absolute; left: 0; right: 0; bottom: 0; height: 62%; background: #fff; }
+.t-volume .vol { opacity: 1; -webkit-transform: none; transform: none; }
 
-  table { width: 100%; border-collapse: collapse; font-size: 15px; max-width: 760px; }
-  td, th { text-align: left; padding: 11px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
-  th { color: var(--dim); font-weight: 500; width: 40%; padding-right: 16px; }
-  .log h3 { font-size: 16px; margin-top: 22px; }
-  .log h3 em { font-style: normal; color: var(--dim); font-weight: 500; font-size: 13px; margin-left: 8px; }
-  .log ul { margin: 6px 0 0 18px; color: #c7c7cc; font-size: 14.5px; }
-  footer { border-top: 1px solid var(--line); padding: 34px 0 50px; color: var(--dim); font-size: 13px; }
-  footer a { color: var(--text); }
-  @media (prefers-reduced-motion: reduce) {
-    .island, .bubble, .g { transition-duration: .01s !important; }
-    .eq i { -webkit-animation: none; animation: none; }
-  }
+/* lock screen */
+.lock { opacity: 0; z-index: 4; }
+.lock .shade { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(10,14,40,.28); }
+.lk-classic, .lk-modern { position: absolute; left: 0; right: 0; top: 0; bottom: 0; transition: opacity .35s; }
+.lk-classic .time { position: absolute; top: 42px; left: 0; right: 0; text-align: center; font-size: 76px; font-weight: 200; letter-spacing: -1px; }
+.lk-classic .date { position: absolute; top: 132px; left: 0; right: 0; text-align: center; font-size: 15px; }
+.lk-classic .note { top: 176px; }
+.lk-classic .hint { position: absolute; bottom: 22px; left: 0; right: 0; text-align: center; font-size: 13px; opacity: .85; }
+.lk-modern { opacity: 0; }
+.lk-modern .date { position: absolute; top: 40px; left: 0; right: 0; text-align: center; font-size: 15px; font-weight: 600; }
+.lk-modern .time { position: absolute; top: 56px; left: 0; right: 0; text-align: center; font-size: 92px; font-weight: 800; letter-spacing: -3px; line-height: 1.05; }
+.note {
+  position: absolute; left: 10px; right: 10px; padding: 9px 11px; border-radius: 13px; font-size: 11.5px; line-height: 1.35;
+  background: rgba(255,255,255,.72); color: #1a1c22;
+}
+.note b { display: block; font-size: 11px; }
+.lk-modern .note { background: rgba(255,255,255,.28); color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.35); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.lk-modern .n1 { bottom: 98px; } .lk-modern .n2 { bottom: 40px; }
+.lk-classic .n2 { top: 236px; }
+.t-lock .lk-classic { opacity: 0; } .t-lock .lk-modern { opacity: 1; }
+.v-lock .lock { opacity: 1; }
+.v-lock .home { opacity: 0; }
+
+/* control centers */
+.cc { opacity: 0; z-index: 5; }
+.cc .dim { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(8,10,25,.45); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+.cc-classic {
+  position: absolute; left: 6px; right: 6px; bottom: 6px; height: 250px; border-radius: 14px;
+  background: rgba(244,245,248,.93); color: #222; transition: all .4s; padding: 14px;
+}
+.cc-classic .dots i { display: inline-block; width: 40px; height: 40px; border-radius: 50%; background: #dfe1e6; margin-right: 10px; }
+.cc-classic .dots i.on { background: #ff9500; }
+.cc-classic .bar { height: 6px; border-radius: 3px; background: #d7d9df; margin: 22px 4px; position: relative; }
+.cc-classic .bar:after { content: ""; position: absolute; left: 55%; top: -9px; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.25); }
+.cc-classic .tiles i { display: inline-block; width: 22%; height: 46px; border-radius: 10px; background: #dfe1e6; margin-right: 3%; }
+.cc-modern { position: absolute; top: 34px; left: 14px; right: 14px; opacity: 0; -webkit-transform: translateY(-30px) scale(.94); transform: translateY(-30px) scale(.94); transition: all .45s cubic-bezier(.3,1.3,.5,1); }
+.mod { float: left; border-radius: 18px; margin: 0 8px 8px 0; background: rgba(255,255,255,.18); box-shadow: inset 0 0 0 1px rgba(255,255,255,.32); position: relative; }
+.mod.sq { width: 124px; height: 124px; } .mod.sm { width: 58px; height: 58px; border-radius: 29px; }
+.mod.tall { width: 58px; height: 124px; } .mod.wide { width: 124px; height: 58px; border-radius: 29px; }
+.mod.last { margin-right: 0; }
+.dot { position: absolute; width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,.25); }
+.dot.a { left: 12px; top: 12px; background: #ff9500; } .dot.b { right: 12px; top: 12px; background: #34c759; }
+.dot.c { left: 12px; bottom: 12px; background: #0a84ff; } .dot.d { right: 12px; bottom: 12px; background: #0a84ff; }
+.mod.tall i { position: absolute; left: 0; right: 0; bottom: 0; height: 58%; background: #fff; border-radius: 0 0 18px 18px; }
+.mod .song { position: absolute; left: 14px; right: 14px; top: 16px; font-size: 12px; line-height: 1.3; }
+.mod .song em { display: block; width: 36px; height: 36px; border-radius: 8px; margin-bottom: 8px; background: linear-gradient(150deg, #ffcf66, #ff5e7e); }
+.t-gestures .cc-classic { opacity: 0; -webkit-transform: translateY(40px); transform: translateY(40px); }
+.t-gestures .cc-modern { opacity: 1; -webkit-transform: none; transform: none; }
+.v-cc .cc { opacity: 1; }
+
+.caption { text-align: center; font-size: 14px; color: var(--muted); margin: 16px auto 0; max-width: 300px; min-height: 42px; }
+.views { text-align: center; margin-top: 10px; }
+.views button {
+  font: inherit; font-size: 13.5px; border: 0; background: transparent; color: var(--muted);
+  padding: 7px 11px; border-radius: 9px; cursor: pointer;
+}
+.views button[aria-pressed="true"] { background: var(--paper); color: var(--ink); font-weight: 600; }
+
+/* ---------- sections ---------- */
+section { padding: 64px 0; }
+section + section { border-top: 1px solid var(--hair); }
+h2 { font-stretch: 118%; font-weight: 800; font-size: 38px; letter-spacing: -0.02em; line-height: 1.05; margin-bottom: 12px; }
+.intro { color: #3c404c; max-width: 36em; }
+
+.list { background: var(--paper); border-radius: 14px; overflow: hidden; margin-top: 26px; }
+.item { display: flex; align-items: center; padding: 16px 18px; text-decoration: none; position: relative; }
+.item + .item:before { content: ""; position: absolute; left: 66px; right: 0; top: 0; height: 1px; background: var(--hair); }
+.item .ico { width: 34px; height: 34px; border-radius: 8px; margin-right: 14px; -webkit-flex: none; flex: none; display: flex; align-items: center; justify-content: center; }
+.item .txt { -webkit-flex: 1; flex: 1; min-width: 0; padding-right: 14px; }
+.item .txt b { font-weight: 650; }
+.item .txt p { color: var(--muted); font-size: 15px; line-height: 1.4; max-width: 46em; }
+.item .ver { -webkit-flex: none; flex: none; text-align: right; font-size: 14px; color: var(--muted); padding-right: 18px; }
+.item .ver strong { display: block; color: var(--ink); font-weight: 600; }
+.item:after { content: ""; position: absolute; right: 18px; top: 50%; width: 8px; height: 8px; margin-top: -5px; border-top: 2px solid #c3c6ce; border-right: 2px solid #c3c6ce; -webkit-transform: rotate(45deg); transform: rotate(45deg); }
+.item:hover { background: #f7f8fb; }
+.ok { color: #1f8f3f !important; }
+
+.steps { counter-reset: s; margin-top: 30px; max-width: 640px; list-style: none; }
+.steps li { position: relative; padding: 0 0 26px 54px; }
+.steps li:before {
+  counter-increment: s; content: counter(s); position: absolute; left: 0; top: -3px; width: 36px; height: 36px;
+  border-radius: 50%; background: var(--ink); color: #fff; font-weight: 800; text-align: center; line-height: 36px;
+}
+.steps b { display: block; font-size: 18px; }
+.steps span { color: #3c404c; display: block; }
+.source { display: flex; margin-top: 10px; max-width: 560px; }
+.source input {
+  -webkit-flex: 1; flex: 1; min-width: 0; font: inherit; font-size: 15px; padding: 12px 14px; border: 0; border-radius: 12px 0 0 12px;
+  background: var(--paper); color: var(--ink); -webkit-appearance: none;
+}
+.source button { font: inherit; font-weight: 700; font-size: 15px; border: 0; padding: 0 18px; border-radius: 0 12px 12px 0; background: var(--ink); color: #fff; cursor: pointer; }
+
+.facts { background: var(--paper); border-radius: 14px; margin-top: 30px; overflow: hidden; }
+.fact { display: flex; padding: 14px 18px; position: relative; }
+.fact + .fact:before { content: ""; position: absolute; left: 18px; right: 0; top: 0; height: 1px; background: var(--hair); }
+.fact dt { width: 200px; -webkit-flex: none; flex: none; font-weight: 650; }
+.fact dd { color: #3c404c; }
+
+details { background: var(--paper); border-radius: 14px; padding: 4px 18px; margin-top: 12px; max-width: 760px; }
+summary { cursor: pointer; padding: 12px 0; font-weight: 650; }
+details ul { padding: 0 0 14px 20px; color: #3c404c; }
+details li { margin-bottom: 4px; }
+
+footer { padding: 40px 0 60px; font-size: 14px; color: var(--muted); }
+
+@media (max-width: 900px) {
+  .hero .wrap { -webkit-flex-direction: column; flex-direction: column; }
+  .pitch { padding-right: 0; }
+  .device { position: static; margin: 40px auto 0; }
+  h1 { font-size: 48px; }
+}
+@media (max-width: 520px) {
+  .wrap { padding: 0 16px; }
+  h1 { font-size: 38px; }
+  h2 { font-size: 30px; }
+  .top nav a:not(.keep) { display: none; }
+  .device { -webkit-transform: scale(.9); transform: scale(.9); -webkit-transform-origin: top center; transform-origin: top center; margin-bottom: -60px; }
+  .fact { display: block; } .fact dt { width: auto; }
+  .item .ver { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
 </style>
 </head>
 <body>
 
-<nav>
+<header class="top">
   <div class="wrap">
-    <a class="brand" href="#"><i></i>Dynamic Island 10</a>
-    <ul>
-      <li><a href="#fonctions">Fonctions</a></li>
-      <li><a href="#installer">Installer</a></li>
-      <li><a href="#idees">Autres tweaks</a></li>
-      <li><a href="https://github.com/OOO0OOOOOOOOO0OOOOOOOOOO0/dynamicisland10">GitHub</a></li>
-    </ul>
-  </div>
-</nav>
-
-<header class="hero">
-  <div class="wrap">
-    <div class="hero-text">
-      <span class="eyebrow">Tweak jailbreak · iOS 10</span>
-      <h1>La Dynamic Island,<br><span>sur un iPhone de 2013.</span></h1>
-      <p class="lead">Une île vivante en haut de l'écran : chronomètre en direct, lecteur musical avec ondes sonores, charge, mode silencieux, déverrouillage. Elle s'agrandit au toucher, en noir profond ou en verre dépoli.</p>
-      <div class="cta">
-        <a class="btn primary" id="cydiaBtn" href="#">Ajouter à Cydia</a>
-        <a class="btn ghost" href="https://github.com/OOO0OOOOOOOOO0OOOOOOOOOO0/dynamicisland10">Code source</a>
-      </div>
-      <p class="meta">Version 2.0.0 · iOS 10.0 → 10.3.3 · arm64 · Gratuit et open source</p>
-    </div>
-
-    <div class="stage">
-      <div class="phone">
-        <div class="screen" id="screen">
-          <div class="sb"><span>●●●●○ Free</span><span>100 %</span></div>
-
-          <div class="island" id="island" role="button" aria-label="Dynamic Island (démo)">
-            <!-- compact: stopwatch -->
-            <div class="g g-sw"><div class="row">
-              <svg class="ic" width="15" height="15" viewBox="0 0 100 100"><g fill="var(--orange)" stroke="var(--orange)"><circle cx="50" cy="57" r="35" fill="none" stroke-width="10"/><rect x="38" y="2" width="24" height="10" rx="4" stroke="none"/><rect x="46" y="10" width="8" height="10" stroke="none"/><path d="M50 57V37" stroke-width="10" stroke-linecap="round"/></g></svg>
-              <span class="t sw-c" style="color:var(--orange)">00:00</span>
-            </div></div>
-            <!-- compact: music -->
-            <div class="g g-music"><div class="row">
-              <div class="art" style="width:17px;height:17px"></div>
-              <div class="eq" style="--eq:#ffb35c"><i></i><i></i><i></i><i></i></div>
-            </div></div>
-            <!-- banner -->
-            <div class="g g-banner"><div class="row">
-              <span class="b-l" style="display:flex;align-items:center"></span>
-              <span class="b-r" style="display:flex;align-items:center"></span>
-            </div></div>
-            <!-- expanded: idle -->
-            <div class="g g-exp-idle"><div class="exp">
-              <h4 id="dateTxt">Mercredi 10 décembre</h4>
-              <small>Maintenir : style noir / verre</small>
-              <span class="t" style="position:absolute;right:calc(18px * var(--k));top:50%;margin-top:-9px;color:var(--green)">⚡︎ 82 %</span>
-            </div></div>
-            <!-- expanded: stopwatch -->
-            <div class="g g-exp-sw"><div class="exp">
-              <h4>Chronomètre</h4>
-              <span class="pillbtn">Ouvrir</span>
-              <span class="big sw-f">00:00,00</span>
-            </div></div>
-            <!-- expanded: music -->
-            <div class="g g-exp-music"><div class="exp">
-              <div class="player">
-                <div class="art"></div>
-                <div><h4>Titre de démonstration</h4><small>Artiste · Album</small></div>
-                <div class="eq" style="--eq:#ffb35c"><i></i><i></i><i></i><i></i></div>
-              </div>
-              <div class="controls">
-                <svg width="19" height="19" viewBox="0 0 100 100" fill="#fff"><path d="M50 20V80L8 50Z M92 20V80L50 50Z"/></svg>
-                <svg width="22" height="22" viewBox="0 0 100 100" fill="#fff"><rect x="22" y="14" width="20" height="72" rx="5"/><rect x="58" y="14" width="20" height="72" rx="5"/></svg>
-                <svg width="19" height="19" viewBox="0 0 100 100" fill="#fff"><path d="M8 20V80L50 50Z M50 20V80L92 50Z"/></svg>
-              </div>
-            </div></div>
-          </div>
-          <div class="bubble" id="bubble"><div class="row" style="justify-content:center;padding:0"><div class="eq" style="--eq:#ffb35c;width:12px;height:9px"><i></i><i></i><i></i><i></i></div></div></div>
-
-          <div class="grid" id="grid"></div>
-          <div class="dock">
-            <b style="background:linear-gradient(160deg,#5ee36b,#1fa83b)"></b>
-            <b style="background:linear-gradient(160deg,#5fb7ff,#1b6bff)"></b>
-            <b style="background:linear-gradient(160deg,#ffffff,#d9dbe1)"></b>
-            <b style="background:linear-gradient(160deg,#ff7a8a,#f2304e)"></b>
-          </div>
-        </div>
-      </div>
-
-      <div class="demo-buttons" id="demoButtons">
-        <button class="chip" data-s="idle">Repos</button>
-        <button class="chip" data-s="sw">Chronomètre</button>
-        <button class="chip" data-s="music">Musique</button>
-        <button class="chip" data-s="split">Île divisée</button>
-        <button class="chip" data-s="charge">Charge</button>
-        <button class="chip" data-s="silent">Silencieux</button>
-        <button class="chip" data-s="unlock">Déverrouillage</button>
-        <button class="chip" data-s="expand">Agrandir</button>
-        <button class="chip" data-s="glass">Noir / Verre</button>
-      </div>
-      <p class="hint">Touchez l'île pour l'agrandir · maintenez pour changer de style</p>
-    </div>
+    <a class="mark" href="#"><img src="CydiaIcon.png" alt="">iOS 26 Pack</a>
+    <nav>
+      <a href="#tweaks">Les tweaks</a>
+      <a class="keep" href="#installer">Installer</a>
+      <a href="https://github.com/OOO0OOOOOOOOO0OOOOOOOOOO0/dynamicisland10">GitHub</a>
+    </nav>
   </div>
 </header>
 
-<section id="fonctions">
+<main>
+<div class="hero">
   <div class="wrap">
-    <h2>Tout ce que fait l'île.</h2>
-    <p class="sub">Les tailles, couleurs système et animations à ressort reprennent le comportement de la vraie Dynamic Island, adaptés à l'écran de 4 pouces. Toutes les icônes sont dessinées en code.</p>
-    <div class="cards">
-      <div class="card"><div class="glyph"><svg width="18" height="18" viewBox="0 0 100 100"><g fill="var(--orange)" stroke="var(--orange)"><circle cx="50" cy="57" r="35" fill="none" stroke-width="10"/><rect x="38" y="2" width="24" height="10" rx="4" stroke="none"/><path d="M50 57V37" stroke-width="10" stroke-linecap="round"/></g></svg></div>
-        <h3>Chronomètre en direct</h3><p>Lancez-le dans Horloge : le temps défile dans l'île partout, même sur l'écran verrouillé. Pause et remise à zéro sont détectées.</p></div>
-      <div class="card"><div class="glyph"><div class="eq" style="--eq:#ffb35c"><i></i><i></i><i></i><i></i></div></div>
-        <h3>Lecteur universel</h3><p>Musique, Spotify, YouTube… Pochette, ondes sonores à la couleur de l'album, et lecteur complet avec précédent / pause / suivant.</p></div>
-      <div class="card"><div class="glyph"><svg width="22" height="12" viewBox="0 0 30 16"><rect x="1" y="2" width="24" height="12" rx="3.5" fill="none" stroke="rgba(48,209,88,.45)" stroke-width="1.4"/><rect x="3.5" y="4.5" width="15" height="7" rx="1.6" fill="var(--green)"/><rect x="26.5" y="6" width="2" height="4" rx="1" fill="rgba(48,209,88,.45)"/></svg></div>
-        <h3>Charge &amp; batterie faible</h3><p>Branchez le câble : l'île s'étire en vert avec le pourcentage. À 20 %, elle vous prévient en rouge.</p></div>
-      <div class="card"><div class="glyph"><svg width="18" height="18" viewBox="0 0 100 100"><defs><mask id="m1"><rect width="100" height="100" fill="#fff"/><path d="M10 8L90 94" stroke="#000" stroke-width="24" stroke-linecap="round"/></mask></defs><g fill="var(--red)" mask="url(#m1)"><path d="M15 75L24 63V45C24 11 76 11 76 45V63L85 75Z"/><ellipse cx="50" cy="85.5" rx="11" ry="7.5"/></g><path d="M10 8L90 94" stroke="var(--red)" stroke-width="10" stroke-linecap="round"/></svg></div>
-        <h3>Mode silencieux</h3><p>Basculez le bouton latéral : cloche barrée rouge « Silencieux » ou cloche blanche « Sonnerie ».</p></div>
-      <div class="card"><div class="glyph"><svg width="18" height="18" viewBox="0 0 100 100" fill="#fff"><rect x="20" y="46" width="60" height="46" rx="10"/><path d="M33 48V32A17 17 0 0 1 67 32V48" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" transform="translate(0,-10)"/></svg></div>
-        <h3>Déverrouillage animé</h3><p>Un cadenas qui s'ouvre avec un petit rebond, au moment où vous déverrouillez l'iPhone.</p></div>
-      <div class="card"><div class="glyph" style="background:rgba(40,40,46,.6);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)"><span style="width:18px;height:7px;border-radius:4px;background:#000"></span></div>
-        <h3>Île divisée · Noir ou Verre</h3><p>Deux activités à la fois : chrono dans l'île et musique dans une bulle détachée. Un appui long bascule entre noir profond et verre dépoli.</p></div>
+    <div class="pitch">
+      <h1>iOS 26 sur un iPhone de&nbsp;2013.</h1>
+      <p class="lead">Sept tweaks pour iOS 10 qui donnent à un iPhone 5s les gestes et l'allure des iPhone récents. Un seul paquet Cydia les installe tous.</p>
+      <p class="lead">Activez-les ici pour voir ce que chacun change.</p>
+
+      <p class="group-title" id="packTitle">Le pack</p>
+      <div class="group" role="group" aria-labelledby="packTitle" id="pack">
+        <button class="row master" role="switch" aria-checked="false" data-t="all">
+          <span class="ico" style="background:#15171d"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 1l1.9 4.3L14.5 6l-3.4 3.1.9 4.6L8 11.5 4 13.7l.9-4.6L1.5 6l4.6-.7z" fill="#fff"/></svg></span>
+          <span class="txt"><b>iOS 26 Pack</b><small>Les sept, d'une seule installation</small></span>
+          <span class="switch"></span>
+        </button>
+        <button class="row" role="switch" aria-checked="false" data-t="island" data-v="home" data-say="La Dynamic Island : chronomètre, musique, charge, mode silencieux. Touchez-la pour l'agrandir.">
+          <span class="ico" style="background:#000"><i style="width:16px;height:6px;border-radius:3px;background:#3a3f52;display:block"></i></span>
+          <span class="txt"><b>Dynamic Island</b><small>L'île animée en haut de l'écran</small></span>
+          <span class="switch"></span>
+        </button>
+        <button class="row" role="switch" aria-checked="false" data-t="gestures" data-v="cc" data-say="Glissez depuis le coin en haut à droite : le nouveau Centre de contrôle suit le doigt. En haut à gauche : l'écran verrouillé.">
+          <span class="ico" style="background:#5e5ce6"><svg width="16" height="16" viewBox="0 0 16 16"><rect x="1" y="1" width="6" height="6" rx="3" fill="#fff"/><rect x="9" y="1" width="6" height="6" rx="2" fill="#fff" opacity=".7"/><rect x="1" y="9" width="6" height="6" rx="2" fill="#fff" opacity=".7"/><rect x="9" y="9" width="6" height="6" rx="3" fill="#fff"/></svg></span>
+          <span class="txt"><b>Gestes modernes</b><small>Centre de contrôle et écran verrouillé par le haut</small></span>
+          <span class="switch"></span>
+        </button>
+        <button class="row" role="switch" aria-checked="false" data-t="homebar" data-v="home" data-say="La barre de l'iPhone X : glissez vers le haut pour l'accueil, marquez une pause pour le multitâche, glissez sur le côté pour changer d'app.">
+          <span class="ico" style="background:#2c2f38"><i style="width:16px;height:3px;border-radius:2px;background:#fff;display:block;margin-top:8px"></i></span>
+          <span class="txt"><b>Home Bar</b><small>Accueil, multitâche et apps au doigt</small></span>
+          <span class="switch"></span>
+        </button>
+        <button class="row" role="switch" aria-checked="false" data-t="lock" data-v="lock" data-say="Grande horloge épaisse sous la date, notifications empilées depuis le bas.">
+          <span class="ico" style="background:#0a84ff;font:800 10px/1 -apple-system,sans-serif">9:41</span>
+          <span class="txt"><b>Lock Screen Moderne</b><small>L'écran verrouillé des iOS récents</small></span>
+          <span class="switch"></span>
+        </button>
+        <button class="row" role="switch" aria-checked="false" data-t="dock" data-v="home" data-say="Un dock flottant en verre, sans les noms sous les icônes. Les dossiers passent aussi en verre.">
+          <span class="ico" style="background:#64d2ff"><i style="width:18px;height:7px;border-radius:4px;background:rgba(255,255,255,.55);box-shadow:inset 0 0 0 1px #fff;display:block"></i></span>
+          <span class="txt"><b>Glass Dock &amp; Folders</b><small>Dock et dossiers en verre</small></span>
+          <span class="switch"></span>
+        </button>
+        <button class="row" role="switch" aria-checked="false" data-t="volume" data-v="home" data-say="Le carré du volume devient une fine pilule près des boutons. Touchez-la pour l'élargir.">
+          <span class="ico" style="background:#ff9f0a"><i style="width:5px;height:16px;border-radius:3px;background:linear-gradient(to top,#fff 60%,rgba(255,255,255,.4) 60%);display:block"></i></span>
+          <span class="txt"><b>Volume Pill</b><small>Le volume en pilule de verre</small></span>
+          <span class="switch"></span>
+        </button>
+        <button class="row" role="switch" aria-checked="false" data-t="battery" data-v="home" data-say="Le pourcentage s'affiche dans l'icône de batterie : vert en charge, jaune en économie d'énergie, rouge sous 20 %.">
+          <span class="ico" style="background:#30d158;font:800 9px/1 -apple-system,sans-serif">87</span>
+          <span class="txt"><b>Batterie %</b><small>Le pourcentage dans l'icône</small></span>
+          <span class="switch"></span>
+        </button>
+      </div>
+
+      <div class="actions">
+        <a class="btn go" id="cydiaBtn" href="#installer">Ajouter la source à Cydia</a>
+        <a class="btn soft" href="https://github.com/OOO0OOOOOOOOO0OOOOOOOOOO0/dynamicisland10/releases/latest">Télécharger les .deb</a>
+      </div>
+      <p class="small">Gratuit et open source. Pour iPhone 64 bits sous iOS 10.0 à 10.3.3, jailbreaké.</p>
+    </div>
+
+    <div class="device">
+      <div class="body5s" aria-hidden="true">
+        <div class="screen v-home" id="phone">
+          <div class="wall"></div>
+          <div class="sb">
+            <span class="l">●●●●○ Free</span>
+            <span class="c">9:41</span>
+            <span class="r"><span class="pct">87 %</span><span class="batt"><i></i><span>87</span></span></span>
+          </div>
+          <div class="island"></div>
+          <div class="vol"><i></i></div>
+
+          <div class="layer home">
+            <div class="apps" id="apps"></div>
+            <div class="dock" id="dock"></div>
+          </div>
+
+          <div class="layer lock">
+            <div class="shade"></div>
+            <div class="lk-classic">
+              <div class="time">9:41</div>
+              <div class="date">jeudi 11 décembre</div>
+              <div class="note"><b>Messages</b>On se retrouve à 18 h ?</div>
+              <div class="note n2"><b>Rappels</b>Sortir le linge</div>
+              <div class="hint">Appuyez sur le bouton principal pour déverrouiller</div>
+            </div>
+            <div class="lk-modern">
+              <div class="date">Jeudi 11 décembre</div>
+              <div class="time">9:41</div>
+              <div class="note n1"><b>Messages</b>On se retrouve à 18 h ?</div>
+              <div class="note n2"><b>Rappels</b>Sortir le linge</div>
+            </div>
+          </div>
+
+          <div class="layer cc">
+            <div class="dim"></div>
+            <div class="cc-classic">
+              <div class="dots"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+              <div class="bar"></div>
+              <div class="tiles"><i></i><i></i><i></i><i></i></div>
+            </div>
+            <div class="cc-modern">
+              <div class="mod sq"><span class="dot a"></span><span class="dot b"></span><span class="dot c"></span><span class="dot d"></span></div>
+              <div class="mod sq last"><span class="song"><em></em>Titre en cours<br><span style="opacity:.7">Artiste</span></span></div>
+              <div class="mod sm"></div>
+              <div class="mod sm"></div>
+              <div class="mod tall"><i></i></div>
+              <div class="mod tall last"><i style="height:40%"></i></div>
+              <div class="mod wide" style="margin-top:-66px"></div>
+            </div>
+          </div>
+
+          <div class="hbar"></div>
+        </div>
+        <div class="homebtn"></div>
+      </div>
+      <p class="caption" id="caption">L'iPhone 5s tel qu'iOS 10 l'affiche. Activez les tweaks à gauche pour le transformer.</p>
+      <div class="views" id="views">
+        <button aria-pressed="true" data-v="home">Accueil</button>
+        <button aria-pressed="false" data-v="lock">Écran verrouillé</button>
+        <button aria-pressed="false" data-v="cc">Centre de contrôle</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="tweaks">
+  <div class="wrap">
+    <h2>Ce que contient le pack.</h2>
+    <p class="intro">Chaque tweak s'installe aussi seul, depuis la même source. Les icônes et les écrans sont dessinés en code : aucun fichier d'Apple n'est copié.</p>
+    <div class="list">
+      <a class="item" href="depiction/">
+        <span class="ico" style="background:#000"><i style="width:18px;height:7px;border-radius:4px;background:#3a3f52;display:block"></i></span>
+        <span class="txt"><b>Dynamic Island</b><p>Chronomètre en direct, lecteur musical avec pochette, charge, mode silencieux, déverrouillage. En noir ou en verre.</p></span>
+        <span class="ver"><strong>2.0.0</strong><span class="ok">Testé sur iPhone 5s</span></span>
+      </a>
+      <a class="item" href="depiction/ModernGestures/">
+        <span class="ico" style="background:#5e5ce6"><svg width="18" height="18" viewBox="0 0 16 16"><rect x="1" y="1" width="6" height="6" rx="3" fill="#fff"/><rect x="9" y="1" width="6" height="6" rx="2" fill="#fff" opacity=".7"/><rect x="1" y="9" width="6" height="6" rx="2" fill="#fff" opacity=".7"/><rect x="9" y="9" width="6" height="6" rx="3" fill="#fff"/></svg></span>
+        <span class="txt"><b>Gestes modernes</b><p>En haut à droite, un nouveau Centre de contrôle : connexions, musique, luminosité, volume, Ne pas déranger, lampe. En haut à gauche, le vrai écran verrouillé.</p></span>
+        <span class="ver"><strong>2.1.0</strong><span class="ok">Testé sur iPhone 5s</span></span>
+      </a>
+      <a class="item" href="depiction/HomeBar/">
+        <span class="ico" style="background:#2c2f38"><i style="width:18px;height:3px;border-radius:2px;background:#fff;display:block;margin-top:10px"></i></span>
+        <span class="txt"><b>Home Bar</b><p>Glisser vers le haut pour l'accueil, marquer une pause pour le multitâche, glisser sur le côté pour changer d'app. Déverrouille aussi, avec Touch ID ou le code.</p></span>
+        <span class="ver"><strong>1.0.4</strong><span>Multitâche à tester</span></span>
+      </a>
+      <a class="item" href="depiction/ModernLock/">
+        <span class="ico" style="background:#0a84ff;color:#fff;font:800 11px/1 -apple-system,sans-serif">9:41</span>
+        <span class="txt"><b>Lock Screen Moderne</b><p>Grande horloge épaisse sous la date, notifications qui s'empilent depuis le bas.</p></span>
+        <span class="ver"><strong>1.0.0</strong><span class="ok">Testé sur iPhone 5s</span></span>
+      </a>
+      <a class="item" href="depiction/GlassDock/">
+        <span class="ico" style="background:#64d2ff"><i style="width:20px;height:8px;border-radius:4px;background:rgba(255,255,255,.55);box-shadow:inset 0 0 0 1px #fff;display:block"></i></span>
+        <span class="txt"><b>Glass Dock &amp; Folders</b><p>Dock flottant arrondi en verre, sans libellés, et dossiers en verre dépoli.</p></span>
+        <span class="ver"><strong>1.0.0</strong><span class="ok">Testé sur iPhone 5s</span></span>
+      </a>
+      <a class="item" href="depiction/VolumePill/">
+        <span class="ico" style="background:#ff9f0a"><i style="width:6px;height:18px;border-radius:3px;background:linear-gradient(to top,#fff 60%,rgba(255,255,255,.4) 60%);display:block"></i></span>
+        <span class="txt"><b>Volume Pill</b><p>Une fine pilule près des boutons de volume à la place du grand carré. Touchez pour l'élargir, glissez pour régler.</p></span>
+        <span class="ver"><strong>1.0.0</strong><span class="ok">Testé sur iPhone 5s</span></span>
+      </a>
+      <a class="item" href="depiction/BatteryPercent/">
+        <span class="ico" style="background:#30d158;color:#fff;font:800 10px/1 -apple-system,sans-serif">87</span>
+        <span class="txt"><b>Batterie %</b><p>Le pourcentage dans l'icône de batterie. Vert en charge, jaune en économie d'énergie, rouge sous 20 %.</p></span>
+        <span class="ver"><strong>1.0.0</strong><span>À tester</span></span>
+      </a>
     </div>
   </div>
 </section>
 
 <section id="installer">
   <div class="wrap">
-    <h2>Installer en 1 minute.</h2>
-    <p class="sub">Nécessite un iPhone 64 bits sous iOS 10 jailbreaké (doubleH3lix, Meridian, g0blin…) avec Cydia Substrate.</p>
+    <h2>Installer le pack.</h2>
+    <p class="intro">Depuis l'iPhone, dans Cydia. Comptez une minute.</p>
     <ol class="steps">
-      <li><b>Ajoutez la source dans Cydia</b><span>Touchez « Ajouter à Cydia » depuis l'iPhone, ou Sources → Modifier → Ajouter, puis collez :</span>
-        <div class="source"><input id="srcUrl" readonly value="https://ooo0ooooooooo0oooooooooo0.github.io/dynamicisland10/"><button id="copyBtn">Copier</button></div></li>
-      <li><b>Installez « Dynamic Island (iOS 10) »</b><span>Section Tweaks → Installer → Confirmer.</span></li>
-      <li><b>Respring</b><span>L'île apparaît en haut de l'écran et dit bonjour.</span></li>
-      <li><b>Utilisation</b><span>Toucher : agrandir / réduire. Maintenir : style noir ↔ verre. Bouton « Ouvrir » : lance l'Horloge.</span></li>
+      <li><b>Ajoutez la source</b>
+        <span>Touchez « Ajouter la source à Cydia » depuis l'iPhone, ou dans Cydia : Sources, Modifier, Ajouter, puis collez cette adresse.</span>
+        <div class="source"><input id="srcUrl" readonly aria-label="Adresse de la source" value="https://ooo0ooooooooo0oooooooooo0.github.io/dynamicisland10/"><button id="copyBtn" type="button">Copier</button></div>
+      </li>
+      <li><b>Installez « iOS 26 Pack »</b><span>Cydia installe les sept tweaks d'un coup. Ceux que vous avez déjà sont gardés.</span>
+        <a class="btn soft" style="margin-top:12px" href="cydia://package/com.claude.ios26pack">Ouvrir le pack dans Cydia</a></li>
+      <li><b>Faites un respring</b><span>Cydia le propose à la fin de l'installation.</span></li>
     </ol>
-    <table>
-      <tr><th>Compatibilité</th><td>iOS 10.0 → 10.3.3, appareils arm64 (iPhone 5s, 6, 6s, SE, 7). Tous les tweaks testés sur iPhone 5s, iOS 10.3.1, doubleH3lix (sauf Home Bar et Batterie %, nouveaux).</td></tr>
-      <tr><th>Dépendances</th><td>mobilesubstrate (installé avec le jailbreak)</td></tr>
-      <tr><th>Désinstaller</th><td>Cydia → Installés → Dynamic Island (iOS 10) → Modifier → Supprimer</td></tr>
-      <tr><th>En cas de souci</th><td>Maintenez « volume + » pendant le respring pour démarrer sans tweaks (mode sans échec de Substrate).</td></tr>
-    </table>
-  </div>
-</section>
-
-<section id="idees">
-  <div class="wrap">
-    <h2>Les autres tweaks de la source.</h2>
-    <p class="sub">Disponibles dans la même source Cydia. Installez-les un par un et faites un respring entre chaque.</p>
-    <div class="cards">
-      <div class="card"><div class="glyph"><span style="width:6px;height:22px;border-radius:3px;background:linear-gradient(to top,#fff 60%,rgba(255,255,255,.25) 60%);display:block"></span></div>
-        <h3>Volume Pill</h3><p>Le carré de volume laisse place à une fine pilule en verre près des boutons, comme sur iOS 17. Touchez pour l'élargir, glissez pour régler.</p><span class="tag easy">Testé ✓ · 1.0</span></div>
-      <div class="card"><div class="glyph" style="font-weight:800;font-size:15px">9:41</div>
-        <h3>Lock Screen Moderne</h3><p>Grande horloge épaisse avec la date au-dessus, et des notifications qui s'empilent depuis le bas de l'écran verrouillé.</p><span class="tag easy">Testé ✓ · 1.0</span></div>
-      <div class="card"><div class="glyph"><span style="width:26px;height:9px;border-radius:5px;background:rgba(255,255,255,.18);box-shadow:inset 0 0 0 1px rgba(255,255,255,.4);display:block"></span></div>
-        <h3>Glass Dock &amp; Folders</h3><p>Dock flottant arrondi en verre, sans libellés sous les icônes, et dossiers en verre dépoli avec un liseré lumineux.</p><span class="tag easy">Testé ✓ · 1.0</span></div>
-      <div class="card"><div class="glyph"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M14 3v9m0 0l-3-3m3 3l3-3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 3v9m0 0L1 9m3 3l3-3" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <h3>Gestes modernes 2</h3><p>Un vrai Centre de contrôle façon iOS récents en haut à droite (Wi-Fi, Bluetooth, musique, luminosité, volume, lampe…), et l'écran verrouillé avec la grande horloge et vos notifications en haut à gauche.</p><span class="tag mid">Nouveau · 2.0</span></div>
-      <div class="card"><div class="glyph"><span style="width:24px;height:4px;border-radius:2px;background:#fff;display:block;margin-top:12px"></span></div>
-        <h3>Home Bar</h3><p>La barre blanche de l'iPhone X : glissez pour revenir à l'accueil, maintenez pour le multitâche, glissez sur le côté pour changer d'app. Partout, même sur l'écran verrouillé.</p><span class="tag mid">Nouveau · à tester</span></div>
-      <div class="card"><div class="glyph"><span style="position:relative;width:24px;height:11px;border-radius:3px;background:#fff;display:block;color:#000;font:800 8px/11px -apple-system,sans-serif;text-align:center">87</span></div>
-        <h3>Batterie %</h3><p>Le pourcentage dans l'icône de batterie de la barre d'état. Vert en charge, jaune en économie d'énergie, rouge sous 20 %.</p><span class="tag mid">Nouveau · à tester</span></div>
-    </div>
-    <h3 style="font-size:20px;margin:26px 0 12px;letter-spacing:-.01em">Encore en idée</h3>
-    <div class="cards">
-      <div class="card"><h3>Minuteur &amp; alarmes dans l'île</h3><p>Compte à rebours du minuteur en direct, alarme qui sonne affichée dans l'île.</p><span class="tag mid">Moyen</span></div>
-      <div class="card"><h3>Appels compacts</h3><p>Un appel entrant devient une bannière dans l'île au lieu de prendre tout l'écran.</p><span class="tag mid">Moyen</span></div>
-    </div>
+    <dl class="facts">
+      <div class="fact"><dt>Compatible</dt><dd>iOS 10.0 à 10.3.3, iPhone 64 bits (5s, 6, 6s, SE, 7). Testé sur iPhone 5s, iOS 10.3.1, doubleH3lix.</dd></div>
+      <div class="fact"><dt>Nécessite</dt><dd>Un jailbreak avec Cydia Substrate (doubleH3lix, Meridian, g0blin…).</dd></div>
+      <div class="fact"><dt>Sans Cydia</dt><dd>Les fichiers .deb sont aussi joints à chaque <a href="https://github.com/OOO0OOOOOOOOO0OOOOOOOOOO0/dynamicisland10/releases/latest">version sur GitHub</a>, à installer avec Filza.</dd></div>
+      <div class="fact"><dt>Retirer un tweak</dt><dd>Cydia, Installés, le tweak, Modifier, Supprimer. Retirer le pack ne retire pas les tweaks.</dd></div>
+      <div class="fact"><dt>En cas de souci</dt><dd>Maintenez volume + pendant le respring : l'iPhone démarre sans tweaks, le temps de retirer le fautif.</dd></div>
+    </dl>
   </div>
 </section>
 
 <section id="versions">
-  <div class="wrap log">
+  <div class="wrap">
     <h2>Historique.</h2>
-    <h3>Décembre 2026 · nouveaux tweaks</h3>
-    <ul>
-      <li>Gestes modernes 2.1 : en haut à gauche, le vrai écran verrouillé · Home Bar 1.0.3 : déverrouillage par code ou Touch ID, multitâche qui reste ouvert</li>
-      <li>Home Bar 1.0.2 : déverrouillage, retour à l'accueil et multitâche passent par le vrai bouton principal</li>
-      <li>Gestes modernes 2.0.1 : l'horloge de l'écran verrouillé apparaît bien dans le Centre de notifications</li>
-      <li>Gestes modernes 2.0 : vrai Centre de contrôle en haut à droite, écran verrouillé avec notifications en haut à gauche</li>
-      <li>Home Bar 1.0 : la barre de l'iPhone X (accueil, multitâche, changement d'app)</li>
-      <li>Batterie % 1.0 : le pourcentage dans l'icône</li>
-      <li>Gestes modernes 1.0 : Centre de contrôle en haut à droite (testé ✓)</li>
-      <li>Volume Pill, Lock Screen Moderne, Glass Dock &amp; Folders 1.0 : testés sur iPhone 5s (iOS 10.3.1)</li>
-    </ul>
-    <h3>2.0.0 <em>décembre 2026</em></h3>
-    <ul>
-      <li>Refonte complète : vrai noir par défaut, style verre en option (appui long)</li>
-      <li>Toucher pour agrandir : date &amp; batterie, chronomètre géant, lecteur musical</li>
-      <li>Musique universelle (MediaRemote) avec pochette et ondes sonores colorées</li>
-      <li>Île divisée quand chrono et musique tournent ensemble</li>
-      <li>Mode silencieux, déverrouillage animé, batterie faible</li>
-      <li>Icônes vectorielles redessinées, animations à ressort</li>
-    </ul>
-    <h3>1.4.0</h3><ul><li>Chronomètre en direct depuis l'app Horloge</li></ul>
-    <h3>1.3.x</h3><ul><li>Compatibilité iOS 10 (runtime Objective-C, signature, paquet ustar)</li></ul>
-    <h3>1.0</h3><ul><li>Première pilule animée avec charge et musique</li></ul>
+    <details open>
+      <summary>iOS 26 Pack 1.0.0, décembre 2026</summary>
+      <ul>
+        <li>Les sept tweaks en une seule installation</li>
+        <li>Home Bar 1.0.4 : le multitâche s'ouvre quand le doigt se lève, et reste ouvert</li>
+        <li>Gestes modernes 2.1 : le vrai écran verrouillé en haut à gauche ; Home Bar 1.0.3 : déverrouillage par code ou Touch ID</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Avant le pack</summary>
+      <ul>
+        <li>Gestes modernes 2.0 : nouveau Centre de contrôle en haut à droite</li>
+        <li>Home Bar 1.0 et Batterie % 1.0</li>
+        <li>Gestes modernes 1.0 : le Centre de contrôle en haut à droite</li>
+        <li>Volume Pill, Lock Screen Moderne, Glass Dock &amp; Folders 1.0</li>
+        <li>Dynamic Island 2.0 : refonte, toucher pour agrandir, musique universelle, île divisée</li>
+        <li>Dynamic Island 1.0 à 1.4 : première pilule animée, chronomètre en direct, compatibilité iOS 10</li>
+      </ul>
+    </details>
   </div>
 </section>
+</main>
 
 <footer>
   <div class="wrap">
-    Dynamic Island 10 · licence MIT · <a href="https://github.com/OOO0OOOOOOOOO0OOOOOOOOOO0/dynamicisland10">code source sur GitHub</a><br>
-    Projet indépendant, non affilié à Apple Inc. iPhone, iOS et Dynamic Island sont des marques d'Apple Inc.
+    Licence MIT. <a href="https://github.com/OOO0OOOOOOOOO0OOOOOOOOOO0/dynamicisland10">Code source sur GitHub</a>.<br>
+    Projet indépendant, sans lien avec Apple Inc. iPhone, iOS et Dynamic Island sont des marques d'Apple Inc.
   </div>
 </footer>
 
 <script>
 (function () {
   var SRC = "https://ooo0ooooooooo0oooooooooo0.github.io/dynamicisland10/";
-  document.getElementById("cydiaBtn").href = "cydia://url/https://cydia.saurik.com/api/share#?source=" + SRC;
+  if (/iPhone|iPad|iPod/.test(navigator.userAgent))
+    document.getElementById("cydiaBtn").href = "cydia://url/https://cydia.saurik.com/api/share#?source=" + SRC;
 
-  // copy source
   document.getElementById("copyBtn").onclick = function () {
-    var i = document.getElementById("srcUrl"), b = this;
+    var i = document.getElementById("srcUrl"), b = this, ok = false;
     i.focus(); i.setSelectionRange(0, i.value.length);
-    var ok = false;
     try { ok = document.execCommand("copy"); } catch (e) {}
     if (!ok && navigator.clipboard) { navigator.clipboard.writeText(SRC); ok = true; }
-    b.textContent = ok ? "Copié ✓" : "Sélectionné";
+    b.textContent = ok ? "Copié" : "Sélectionné";
     setTimeout(function () { b.textContent = "Copier"; }, 1600);
   };
 
-  // home screen icons (abstract gradients)
-  var grid = document.getElementById("grid");
+  // home screen (abstract icons)
   var cols = [["#ffd36e","#ff9f0a"],["#9ad0ff","#3a7bff"],["#c9a5ff","#7a4dff"],["#7ef0c2","#13b886"],
               ["#ff9fb0","#ff3b6b"],["#e6e6ea","#9a9aa2"],["#ffe17a","#f5b400"],["#7fd8ff","#0aa0e6"],
-              ["#a4f07e","#3dbb2f"],["#ffb48a","#ff6a2b"],["#b0b4ff","#5a62ff"],["#ff8cd9","#d6339b"]];
-  var names = ["Horloge","Météo","Photos","Notes","Musique","Réglages","Rappels","Plans","Messages","Livres","Fichiers","Podcasts"];
-  for (var n = 0; n < cols.length; n++) {
-    var a = document.createElement("div"); a.className = "app";
-    a.innerHTML = '<b style="background:linear-gradient(160deg,' + cols[n][0] + ',' + cols[n][1] + ')"></b><s>' + names[n] + "</s>";
-    grid.appendChild(a);
+              ["#a4f07e","#3dbb2f"],["#ffb48a","#ff6a2b"],["#b0b4ff","#5a62ff"],["#ff8cd9","#d6339b"],
+              ["#fff","#dfe2ea"],["#ffd0a8","#ff8a3d"],["#9cf","#36c"],["#d7f7a8","#7bc043"]];
+  var names = ["Horloge","Météo","Photos","Notes","Musique","Réglages","Rappels","Plans","Messages","Livres","Fichiers","Podcasts","Calendrier","Cydia","Mail","Filza"];
+  function icon(c, n) { return '<div class="app"><b style="background:linear-gradient(160deg,' + c[0] + ',' + c[1] + ')"></b><s>' + n + "</s></div>"; }
+  var h = ""; for (var k = 0; k < 16; k++) h += icon(cols[k], names[k]);
+  document.getElementById("apps").innerHTML = h;
+  document.getElementById("dock").innerHTML = icon(["#5ee36b","#1fa83b"],"Téléphone") + icon(["#5fb7ff","#1b6bff"],"Safari") +
+    icon(["#7ef0c2","#13b886"],"Messages") + icon(["#ff7a8a","#f2304e"],"Musique");
+
+  // switches -> phone
+  var phone = document.getElementById("phone"), caption = document.getElementById("caption");
+  var rows = [].slice.call(document.querySelectorAll("#pack .row"));
+  var master = rows[0], tweaks = rows.slice(1);
+  var viewBtns = [].slice.call(document.querySelectorAll("#views button"));
+  var BASE = caption.textContent;
+
+  function setView(v) {
+    phone.className = phone.className.replace(/\bv-\w+/g, "") + " v-" + v;
+    viewBtns.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-v") === v ? "true" : "false"); });
   }
+  function apply(row, on) {
+    row.setAttribute("aria-checked", on ? "true" : "false");
+    var cls = "t-" + row.getAttribute("data-t");
+    phone.className = phone.className.replace(new RegExp("\\s*\\b" + cls + "\\b", "g"), "") + (on ? " " + cls : "");
+  }
+  function syncMaster() {
+    var all = tweaks.every(function (r) { return r.getAttribute("aria-checked") === "true"; });
+    master.setAttribute("aria-checked", all ? "true" : "false");
+  }
+  var tour = [];
+  function stopTour() { tour.forEach(clearTimeout); tour = []; }
 
-  // date
-  try {
-    var d = new Date().toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" });
-    document.getElementById("dateTxt").textContent = d.charAt(0).toUpperCase() + d.slice(1);
-  } catch (e) {}
-
-  // ---------- island state machine (sizes in iPhone points, like the tweak) ----------
-  var screen = document.getElementById("screen"), island = document.getElementById("island"),
-      bubble = document.getElementById("bubble");
-  var K = 270 / 320, SW = 320, H = 30, IDLE = 104, COMPACT = 190, GAP = 6;
-  var st = { sw: false, music: false, expanded: false, banner: null, swStart: 0 };
-  var bannerTimer = null, swTimer = null;
-
-  var ICON = {
-    bolt: '<svg width="13" height="13" viewBox="0 0 100 100"><path fill="var(--green)" d="M58 4L20 56H47L40 96L80 42H53Z"/></svg>',
-    batt: function (c, lv) { return '<svg width="22" height="11" viewBox="0 0 30 15"><rect x="1" y="1.5" width="25" height="12" rx="3.5" fill="none" stroke="' + c + '" stroke-opacity=".45" stroke-width="1.4"/><rect x="3.4" y="3.9" width="' + (20 * lv).toFixed(1) + '" height="7.2" rx="1.6" fill="' + c + '"/><rect x="27.2" y="5.5" width="2" height="4" rx="1" fill="' + c + '" fill-opacity=".45"/></svg>'; },
-    bellSlash: '<svg width="15" height="15" viewBox="0 0 100 100"><defs><mask id="m2"><rect width="100" height="100" fill="#fff"/><path d="M10 8L90 94" stroke="#000" stroke-width="24" stroke-linecap="round"/></mask></defs><g fill="var(--red)" mask="url(#m2)"><path d="M15 75L24 63V45C24 11 76 11 76 45V63L85 75Z"/><ellipse cx="50" cy="85.5" rx="11" ry="7.5"/><circle cx="50" cy="12.5" r="5.5"/></g><path d="M10 8L90 94" stroke="var(--red)" stroke-width="10" stroke-linecap="round"/></svg>',
-    lock: '<svg width="15" height="15" viewBox="0 0 100 100" style="overflow:visible"><rect x="20" y="46" width="60" height="46" rx="10" fill="#fff"/><path class="lock-shackle" d="M33 48V32A17 17 0 0 1 67 32V48" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/></svg>',
-    dot: '<span style="width:8px;height:8px;border-radius:50%;background:var(--blue);display:inline-block"></span>'
+  tweaks.forEach(function (r) {
+    r.onclick = function () {
+      stopTour();
+      var on = r.getAttribute("aria-checked") !== "true";
+      apply(r, on);
+      setView(r.getAttribute("data-v"));
+      caption.textContent = on ? r.getAttribute("data-say") : BASE;
+      syncMaster();
+    };
+  });
+  master.onclick = function () {
+    stopTour();
+    var on = master.getAttribute("aria-checked") !== "true";
+    tweaks.forEach(function (r) { apply(r, on); });
+    master.setAttribute("aria-checked", on ? "true" : "false");
+    setView("home");
+    caption.textContent = on ? "Les sept tweaks à la fois. Changez d'écran juste en dessous." : BASE;
   };
+  viewBtns.forEach(function (b) { b.onclick = function () { stopTour(); setView(b.getAttribute("data-v")); }; });
 
-  function fmt(s, cents) {
-    var m = Math.floor(s / 60), sec = Math.floor(s % 60), cs = Math.floor((s * 100) % 100);
-    var t = (m < 10 ? "0" : "") + m + ":" + (sec < 10 ? "0" : "") + sec;
-    return cents ? t + "," + (cs < 10 ? "0" : "") + cs : t;
-  }
-  function tick() {
-    var s = (Date.now() - st.swStart) / 1000;
-    var c = island.querySelectorAll(".sw-c"), f = island.querySelectorAll(".sw-f");
-    for (var i = 0; i < c.length; i++) c[i].textContent = fmt(s, false);
-    for (var j = 0; j < f.length; j++) f[j].textContent = fmt(s, true);
-  }
-
-  function render() {
-    var name, w, h = H;
-    if (st.banner) { name = "banner"; w = st.banner.w; }
-    else if (st.expanded) {
-      w = SW - 16;
-      if (st.sw) { name = "exp-sw"; h = 84; }
-      else if (st.music) { name = "exp-music"; h = 150; }
-      else { name = "exp-idle"; h = 70; }
-    }
-    else if (st.sw) { name = "sw"; w = COMPACT; }
-    else if (st.music) { name = "music"; w = COMPACT; }
-    else { name = "idle"; w = IDLE; }
-
-    var split = (name === "sw" && st.music);
-    var total = w + (split ? GAP + H : 0);
-    var x = (SW - total) / 2;
-    var r = h <= H ? h / 2 : Math.min(36, h / 2);
-    island.style.left = (x * K) + "px";
-    island.style.width = (w * K) + "px";
-    island.style.height = (h * K) + "px";
-    island.style.borderRadius = (r * K) + "px";
-
-    var gs = island.querySelectorAll(".g");
-    for (var i = 0; i < gs.length; i++) {
-      var parts = gs[i].className.split(" "), key = parts[1];
-      var on = (key === "g-" + name);
-      var extra = (on && parts.indexOf("unlocked") > -1) ? " unlocked" : "";
-      gs[i].className = "g " + key + (on ? " on" : "") + extra;
-    }
-
-    bubble.style.width = bubble.style.height = (H * K) + "px";
-    bubble.style.borderRadius = (H * K / 2) + "px";
-    bubble.style.left = ((split ? x + w + GAP : x + w - H) * K) + "px";
-    bubble.style.opacity = split ? 1 : 0;
-
-    clearInterval(swTimer);
-    if (st.sw) { tick(); swTimer = setInterval(tick, name === "exp-sw" ? 50 : 500); }
-  }
-
-  function pulse() {
-    island.className = island.className.replace(" pulse", "");
-    void island.offsetWidth;
-    island.className += " pulse";
-  }
-
-  function banner(b, ms) {
-    st.banner = b;
-    var g = island.querySelector(".g-banner");
-    g.querySelector(".b-l").innerHTML = b.l || "";
-    g.querySelector(".b-r").innerHTML = b.r || "";
-    g.className = "g g-banner";
-    clearTimeout(bannerTimer);
-    render(); pulse();
-    if (b.unlock) setTimeout(function () { g.className += " unlocked"; }, 300);
-    bannerTimer = setTimeout(function () { st.banner = null; render(); }, ms || 2200);
-  }
-
-  var actions = {
-    idle: function () { st.sw = false; st.music = false; st.expanded = false; st.banner = null; render(); },
-    sw: function () { st.music = false; st.expanded = false; if (!st.sw) { st.sw = true; st.swStart = Date.now() - 83000; } render(); pulse(); },
-    music: function () { st.sw = false; st.expanded = false; st.music = true; render(); pulse(); },
-    split: function () { if (!st.sw) { st.sw = true; st.swStart = Date.now() - 83000; } st.music = true; st.expanded = false; render(); pulse(); },
-    charge: function () { banner({ w: 236, l: ICON.bolt + '<span class="t" style="margin-left:6px">En charge</span>',
-                                   r: '<span class="t" style="color:var(--green);margin-right:6px">82 %</span>' + ICON.batt("#30d158", .82) }, 2800); },
-    silent: function () { banner({ w: 210, l: ICON.bellSlash, r: '<span class="t" style="color:var(--red)">Silencieux</span>' }, 2000); },
-    unlock: function () { banner({ w: 140, l: ICON.lock, unlock: true }, 1500); },
-    expand: function () { st.banner = null; st.expanded = !st.expanded; render(); },
-    glass: function () { screen.className = screen.className.indexOf("glass") > -1 ? "screen" : "screen glass";
-                         banner({ w: 200, l: ICON.dot + '<span class="t" style="margin-left:8px">Style : ' + (screen.className.indexOf("glass") > -1 ? "Verre" : "Noir") + "</span>" }, 1500); }
-  };
-
-  // chips
-  var tour = true;
-  var chips = document.querySelectorAll(".chip");
-  function select(s) { for (var i = 0; i < chips.length; i++) chips[i].className = "chip" + (chips[i].getAttribute("data-s") === s ? " sel" : ""); }
-  for (var c = 0; c < chips.length; c++) {
-    chips[c].onclick = function () { tour = false; var s = this.getAttribute("data-s"); select(s); actions[s](); };
-  }
-
-  // tap / long-press on the island
-  var lpTimer = null, longFired = false;
-  function down(e) { longFired = false; lpTimer = setTimeout(function () { longFired = true; tour = false; actions.glass(); }, 550); }
-  function up(e) {
-    clearTimeout(lpTimer);
-    if (!longFired) { tour = false; if (st.banner) { st.banner = null; render(); } else actions.expand(); }
-    if (e && e.cancelable) e.preventDefault();
-  }
-  island.addEventListener("touchstart", down, { passive: true });
-  island.addEventListener("touchend", up, false);
-  island.addEventListener("mousedown", function (e) { if (e.button === 0) down(e); });
-  island.addEventListener("mouseup", function (e) { if (e.button === 0) up(e); });
-
-  // automatic tour until the visitor touches something
-  var seq = ["sw", "split", "expand", "charge", "music", "silent", "unlock", "idle"], si = 0;
-  function step() {
-    if (!tour) return;
-    var s = seq[si++ % seq.length];
-    if (s === "expand") { st.expanded = true; render(); setTimeout(function () { if (tour) { st.expanded = false; render(); } }, 2600); }
-    else actions[s]();
-    select(s);
-    setTimeout(step, s === "expand" ? 3300 : 2900);
-  }
-  render();
-  setTimeout(step, 900);
+  // one orchestrated moment: the pack switches itself on, tweak by tweak
+  var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (calm) { master.onclick(); return; }
+  tweaks.forEach(function (r, n) {
+    tour.push(setTimeout(function () { apply(r, true); }, 1100 + n * 260));
+  });
+  tour.push(setTimeout(function () {
+    syncMaster();
+    caption.textContent = "Le même iPhone 5s avec le pack. Touchez un tweak pour voir ce qu'il change.";
+  }, 1100 + tweaks.length * 260));
 })();
 </script>
 </body>
