@@ -28,7 +28,7 @@
 @end
 
 static const CGFloat kRightZone = 0.62;    // swipes starting right of 62% of the width
-static char kWallKey, kClockKey, kInsetKey;
+static char kWallKey, kClockKey;
 
 static id MGIvar(id o, NSString *k) {
     @try { return [o valueForKey:k]; } @catch (NSException *e) { return nil; }
@@ -76,11 +76,14 @@ static UIImage *MGLockWallpaper(void) {
     id wc = [NSClassFromString(@"SBWallpaperController") sharedInstance];
     for (NSString *k in @[@"_lockscreenWallpaperView", @"_sharedWallpaperView", @"_homescreenWallpaperView"]) {
         id v = MGIvar(wc, k);
-        if ([v respondsToSelector:@selector(wallpaperImage)]) {
-            UIImage *img = [v wallpaperImage];
-            if (img) return img;
-        }
+        if (!v) continue;
+        UIImage *img = nil;
+        if ([v respondsToSelector:@selector(wallpaperImage)]) img = [v wallpaperImage];
+        if (!img) img = MGIvar(v, @"_displayedImage");
+        if (!img) img = MGIvar(v, @"_image");
+        if ([img isKindOfClass:[UIImage class]]) { MGLog(@"wallpaper from %@ (%@)", k, NSStringFromClass([v class])); return img; }
     }
+    MGLog(@"no wallpaper image found");
     return nil;
 }
 
@@ -126,44 +129,45 @@ static void MGRefreshWallpaper(UIViewController *vc) {
 }
 %end
 
-// the big clock scrolls with the notification list, above the first notification
-%hook NCNotificationSectionListViewController
-- (void)viewDidLayoutSubviews {
-    %orig;
+// iOS 10 Notification Center list: SBNotificationsViewController -> ncTableViewController.tableView.
+// The big clock becomes the table header, so it scrolls with the notifications.
+static void MGAddClock(UIViewController *column) {
     @try {
-        UICollectionView *cv = [(UICollectionViewController *)self collectionView];
-        if (![cv isKindOfClass:[UICollectionView class]]) return;
-        CGFloat h = [MGClockView preferredHeight];
-        UIEdgeInsets in = cv.contentInset;
-        NSArray *st = objc_getAssociatedObject(cv, &kInsetKey);   // @[applied, base]
-        CGFloat base = in.top;
-        if (st.count == 2 && fabs([st[0] doubleValue] - in.top) < 0.5) base = [st[1] doubleValue];
-        CGFloat top = base + h;
-        if (fabs(top - in.top) >= 0.5) {
-            BOOL atTop = cv.contentOffset.y <= -in.top + 1;
-            in.top = top;
-            objc_setAssociatedObject(cv, &kInsetKey, @[@(top), @(base)], OBJC_ASSOCIATION_RETAIN_NONATOMIC);
-            cv.contentInset = in;
-            if (atTop) cv.contentOffset = CGPointMake(cv.contentOffset.x, -top);
-        }
-        MGClockView *clock = objc_getAssociatedObject(cv, &kClockKey);
+        id tvc = MGIvar(column, @"_ncTableViewController");
+        UITableView *table = [tvc respondsToSelector:@selector(tableView)] ? [tvc tableView] : nil;
+        if (![table isKindOfClass:[UITableView class]]) { MGLog(@"NC table not found"); return; }
+        CGFloat h = [MGClockView preferredHeight], w = table.bounds.size.width;
+        if (w < 1) return;
+        UIView *header = table.tableHeaderView;
+        MGClockView *clock = objc_getAssociatedObject(table, &kClockKey);
         if (!clock) {
-            clock = [[MGClockView alloc] initWithFrame:CGRectZero];
-            objc_setAssociatedObject(cv, &kClockKey, clock, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
-            [cv addSubview:clock];
+            clock = [[MGClockView alloc] initWithFrame:CGRectMake(0, 0, w, h)];
+            objc_setAssociatedObject(table, &kClockKey, clock, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
             MGLog(@"lock screen clock added to Notification Center");
         }
-        clock.frame = CGRectMake(0, -h, cv.bounds.size.width, h);
+        if (header != clock || fabs(clock.frame.size.width - w) > 0.5) {
+            clock.frame = CGRectMake(0, 0, w, h);
+            table.tableHeaderView = clock;
+        }
     } @catch (NSException *e) { MGLog(@"NC clock: %@", e.reason); }
+}
+
+%hook SBNotificationsViewController
+- (void)viewWillAppear:(BOOL)animated {
+    %orig;
+    MGAddClock((UIViewController *)self);
+}
+- (void)viewDidLayoutSubviews {
+    %orig;
+    MGAddClock((UIViewController *)self);
 }
 %end
 %end
 
 %ctor {
     MGLog(@"loaded into %@", [[NSBundle mainBundle] bundleIdentifier]);
-    dlopen("/System/Library/PrivateFrameworks/UserNotificationsUIKit.framework/UserNotificationsUIKit", RTLD_LAZY);
     %init;
-    if (NSClassFromString(@"SBNotificationCenterViewController") && NSClassFromString(@"NCNotificationSectionListViewController"))
+    if (NSClassFromString(@"SBNotificationCenterViewController") && NSClassFromString(@"SBNotificationsViewController"))
         %init(LockNC);
     int token;
     notify_register_dispatch("com.apple.springboard.lockcomplete", &token, dispatch_get_main_queue(), ^(int t) {

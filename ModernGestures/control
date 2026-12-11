@@ -1,6 +1,6 @@
 Package: com.claude.moderngestures
 Name: Gestes modernes (iOS 10)
-Version: 2.0.0
+Version: 2.0.1
 Architecture: iphoneos-arm
 Description: Recent iOS top gestures on iOS 10. Top-right corner: a new Control Center (Wi-Fi, Bluetooth, airplane, cellular, flashlight, brightness, volume, Do Not Disturb, Night Shift, Low Power, music…). Top-left or middle: the lock screen with the big clock and your notifications.
 Maintainer: OOO0OOOOOOOOO0OOOOOOOOOO0

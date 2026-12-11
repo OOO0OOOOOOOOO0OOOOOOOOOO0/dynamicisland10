@@ -1,6 +1,6 @@
 Package: com.claude.homebar
 Name: Home Bar (iOS 10)
-Version: 1.0.1
+Version: 1.0.2
 Architecture: iphoneos-arm
 Description: iPhone X home indicator on iOS 10: swipe up on the bar to go home, swipe up and hold for the app switcher, swipe sideways to switch apps. Works in apps, on the home screen and on the lock screen.
 Maintainer: OOO0OOOOOOOOO0OOOOOOOOOO0

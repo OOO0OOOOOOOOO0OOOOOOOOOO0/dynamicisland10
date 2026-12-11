@@ -27,6 +27,7 @@
 - (BOOL)launchApplicationWithIdentifier:(NSString *)identifier suspended:(BOOL)suspended;
 - (void)_simulateHomeButtonPress;
 - (long long)_frontMostAppOrientation;
+- (id)homeHardwareButton;
 @end
 @interface SBApplication : NSObject
 - (NSString *)bundleIdentifier;
@@ -46,6 +47,20 @@
 @interface SBLockScreenManager : NSObject
 + (instancetype)sharedInstance;
 @property (readonly) BOOL isUILocked;
+- (BOOL)unlockUIFromSource:(int)source withOptions:(id)options;
+- (void)setPasscodeVisible:(BOOL)visible animated:(BOOL)animated;
+- (BOOL)_isPasscodeVisible;
+@end
+@interface SBUIController : NSObject
++ (instancetype)sharedInstance;
+- (BOOL)handleHomeButtonSinglePressUp;
+- (BOOL)handleHomeButtonDoublePressDown;
+@end
+@interface SBHomeHardwareButtonActions : NSObject
+- (void)performSinglePressUpActions;
+@end
+@interface SBHomeHardwareButton : NSObject
+@property (nonatomic, retain) SBHomeHardwareButtonActions *buttonActions;
 @end
 @interface SBControlCenterController : UIViewController
 - (BOOL)isPresented;
@@ -92,11 +107,54 @@ static long long HBOrientation(void) {
     long long o = [sb respondsToSelector:@selector(_frontMostAppOrientation)] ? [sb _frontMostAppOrientation] : 1;
     return (o >= 1 && o <= 4) ? o : 1;
 }
+static SBUIController *HBUI(void) {
+    Class c = NSClassFromString(@"SBUIController");
+    return [c respondsToSelector:@selector(sharedInstance)] ? [c sharedInstance] : nil;
+}
+static SBLockScreenManager *HBLockManager(void) {
+    Class c = NSClassFromString(@"SBLockScreenManager");
+    return [c respondsToSelector:@selector(sharedInstance)] ? [c sharedInstance] : nil;
+}
+// Lock screen: unlock directly when iOS allows it (no passcode, Touch ID already
+// matched, grace period), otherwise bring up the passcode screen.
+static void HBUnlock(void) {
+    SBLockScreenManager *m = HBLockManager();
+    if ([m respondsToSelector:@selector(_isPasscodeVisible)] && [m _isPasscodeVisible]) return;
+    BOOL ok = NO;
+    @try { if ([m respondsToSelector:@selector(unlockUIFromSource:withOptions:)]) ok = [m unlockUIFromSource:0 withOptions:nil]; }
+    @catch (NSException *e) { ok = NO; }
+    HBLog(@"unlockUIFromSource -> %d", ok);
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.3 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+        if (HBLocked() && [m respondsToSelector:@selector(setPasscodeVisible:animated:)]) {
+            HBLog(@"still locked -> passcode");
+            [m setPasscodeVisible:YES animated:YES];
+        }
+    });
+}
+// Same path as a real press of the home button.
 static void HBGoHome(void) {
+    if (HBLocked()) { HBUnlock(); return; }
+    SBUIController *ui = HBUI();
+    BOOL handled = NO;
+    @try { if ([ui respondsToSelector:@selector(handleHomeButtonSinglePressUp)]) handled = [ui handleHomeButtonSinglePressUp]; }
+    @catch (NSException *e) { handled = NO; }
+    HBLog(@"handleHomeButtonSinglePressUp -> %d", handled);
+    if (handled) return;
+    @try {
+        SBHomeHardwareButton *button = [HBApp() respondsToSelector:@selector(homeHardwareButton)] ? [(id)HBApp() homeHardwareButton] : nil;
+        SBHomeHardwareButtonActions *actions = [button respondsToSelector:@selector(buttonActions)] ? button.buttonActions : nil;
+        if ([actions respondsToSelector:@selector(performSinglePressUpActions)]) { [actions performSinglePressUpActions]; return; }
+    } @catch (NSException *e) {}
     SpringBoard *sb = HBApp();
     if ([sb respondsToSelector:@selector(_simulateHomeButtonPress)]) [sb _simulateHomeButtonPress];
 }
 static BOOL HBOpenSwitcher(void) {
+    SBUIController *ui = HBUI();
+    BOOL ok = NO;
+    @try { if ([ui respondsToSelector:@selector(handleHomeButtonDoublePressDown)]) ok = [ui handleHomeButtonDoublePressDown]; }
+    @catch (NSException *e) { ok = NO; }
+    HBLog(@"handleHomeButtonDoublePressDown -> %d", ok);
+    if (ok || HBSwitcherVisible()) return YES;
     SBMainSwitcherViewController *s = HBSwitcher();
     return [s respondsToSelector:@selector(activateSwitcherNoninteractively)] && [s activateSwitcherNoninteractively];
 }
@@ -337,8 +395,8 @@ typedef NS_ENUM(NSInteger, HBContext) { HBContextApp, HBContextHome, HBContextLo
     if (_cardActive) [self _layoutCardUp:p side:t.x];
     // pause after going up -> app switcher (not on the lock screen / in the switcher)
     [NSObject cancelPreviousPerformRequestsWithTarget:self selector:@selector(_holdCheck) object:nil];
-    if ((_ctx == HBContextApp || _ctx == HBContextHome) && p > 90 && hypot(v.x, v.y) < 90)
-        [self performSelector:@selector(_holdCheck) withObject:nil afterDelay:0.16];
+    if ((_ctx == HBContextApp || _ctx == HBContextHome) && p > 70 && hypot(v.x, v.y) < 220)
+        [self performSelector:@selector(_holdCheck) withObject:nil afterDelay:0.14];
 }
 
 - (void)_holdCheck {

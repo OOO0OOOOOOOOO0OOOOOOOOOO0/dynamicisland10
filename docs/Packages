@@ -51,7 +51,7 @@ SHA256: 4e0c253107064b62f3acc31df58565545ce70e129e48a3c871d6058cfaf52b33
 
 Package: com.claude.homebar
 Name: Home Bar (iOS 10)
-Version: 1.0.1
+Version: 1.0.2
 Architecture: iphoneos-arm
 Description: iPhone X home indicator on iOS 10: swipe up on the bar to go home, swipe up and hold for the app switcher, swipe sideways to switch apps. Works in apps, on the home screen and on the lock screen.
 Maintainer: OOO0OOOOOOOOO0OOOOOOOOOO0
@@ -60,15 +60,15 @@ Section: Tweaks
 Depends: mobilesubstrate, firmware (>= 10.0), com.claude.moderngestures (>= 2.0.0)
 Depiction: https://ooo0ooooooooo0oooooooooo0.github.io/dynamicisland10/depiction/HomeBar/
 Homepage: https://ooo0ooooooooo0oooooooooo0.github.io/dynamicisland10/
-Filename: ./debs/com.claude.homebar_1.0.1_iphoneos-arm.deb
-Size: 12850
-MD5sum: a7b63dbf45061a89aa1112dcbec9a1cb
-SHA1: 139225e3a20c981aca854c3c702eb41bc14f33a3
-SHA256: dc6d1d5456bfea30692c08ae3f483fdd757167ac0394b4d43f910cc6bf312388
+Filename: ./debs/com.claude.homebar_1.0.2_iphoneos-arm.deb
+Size: 13856
+MD5sum: d28555627b32b76ab107e584300cb947
+SHA1: ff17461cd9cc9328394e422a13439ef3ad7d9824
+SHA256: fc90ceb15a13caeba718a8d992113e5508080998d27f5ca3a06a87dd31ad7c51
 
 Package: com.claude.moderngestures
 Name: Gestes modernes (iOS 10)
-Version: 2.0.0
+Version: 2.0.1
 Architecture: iphoneos-arm
 Description: Recent iOS top gestures on iOS 10. Top-right corner: a new Control Center (Wi-Fi, Bluetooth, airplane, cellular, flashlight, brightness, volume, Do Not Disturb, Night Shift, Low Power, music…). Top-left or middle: the lock screen with the big clock and your notifications.
 Maintainer: OOO0OOOOOOOOO0OOOOOOOOOO0
@@ -77,11 +77,11 @@ Section: Tweaks
 Depends: mobilesubstrate, firmware (>= 10.0)
 Depiction: https://ooo0ooooooooo0oooooooooo0.github.io/dynamicisland10/depiction/ModernGestures/
 Homepage: https://ooo0ooooooooo0oooooooooo0.github.io/dynamicisland10/
-Filename: ./debs/com.claude.moderngestures_2.0.0_iphoneos-arm.deb
-Size: 35262
-MD5sum: ef02899e614cfe5d58ae991cd1c02963
-SHA1: 7080c32ca5c743f4ae3b4ce4968627def8466f35
-SHA256: 318bde7de2559b1edbdc1785b1f787e8c756fda5a6cd527c6011736e309ba732
+Filename: ./debs/com.claude.moderngestures_2.0.1_iphoneos-arm.deb
+Size: 35170
+MD5sum: cd23a6c98765dd8b4eebf6a3d32a9f46
+SHA1: e37bc6cb9e9eb435d69d4af6f7629c0b79784e99
+SHA256: 46ed38b96d7bed8fef628a0149bf9e3b2e4fff0bbe051072bfa121346abddf88
 
 Package: com.claude.modernlock
 Name: Lock Screen Moderne (iOS 10)
