@@ -50,6 +50,12 @@
 - (BOOL)unlockUIFromSource:(int)source withOptions:(id)options;
 - (void)setPasscodeVisible:(BOOL)visible animated:(BOOL)animated;
 - (BOOL)_isPasscodeVisible;
+- (id)dashBoardViewController;
+- (void)noteMenuButtonSinglePress;
+@end
+@interface SBDashBoardViewController : UIViewController
+- (void)setPasscodeLockVisible:(BOOL)visible animated:(BOOL)animated completion:(id)completion;
+- (BOOL)isPasscodeLockVisible;
 @end
 @interface SBUIController : NSObject
 + (instancetype)sharedInstance;
@@ -115,21 +121,25 @@ static SBLockScreenManager *HBLockManager(void) {
     Class c = NSClassFromString(@"SBLockScreenManager");
     return [c respondsToSelector:@selector(sharedInstance)] ? [c sharedInstance] : nil;
 }
-// Lock screen: unlock directly when iOS allows it (no passcode, Touch ID already
-// matched, grace period), otherwise bring up the passcode screen.
+// Lock screen: unlock directly when iOS allows it (no passcode), otherwise bring up
+// the iOS 10 passcode page (Touch ID works there too: just rest a finger).
 static void HBUnlock(void) {
     SBLockScreenManager *m = HBLockManager();
-    if ([m respondsToSelector:@selector(_isPasscodeVisible)] && [m _isPasscodeVisible]) return;
+    SBDashBoardViewController *dash = [m respondsToSelector:@selector(dashBoardViewController)] ? [m dashBoardViewController] : nil;
+    if ([dash respondsToSelector:@selector(isPasscodeLockVisible)] && [dash isPasscodeLockVisible]) { HBLog(@"passcode already visible"); return; }
     BOOL ok = NO;
     @try { if ([m respondsToSelector:@selector(unlockUIFromSource:withOptions:)]) ok = [m unlockUIFromSource:0 withOptions:nil]; }
     @catch (NSException *e) { ok = NO; }
     HBLog(@"unlockUIFromSource -> %d", ok);
-    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.3 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
-        if (HBLocked() && [m respondsToSelector:@selector(setPasscodeVisible:animated:)]) {
-            HBLog(@"still locked -> passcode");
-            [m setPasscodeVisible:YES animated:YES];
+    if (ok || !HBLocked()) return;
+    @try {
+        if ([dash respondsToSelector:@selector(setPasscodeLockVisible:animated:completion:)]) {
+            [dash setPasscodeLockVisible:YES animated:YES completion:nil];
+            HBLog(@"dashboard passcode page requested");
+            return;
         }
-    });
+        if ([m respondsToSelector:@selector(noteMenuButtonSinglePress)]) { [m noteMenuButtonSinglePress]; HBLog(@"noteMenuButtonSinglePress"); }
+    } @catch (NSException *e) { HBLog(@"passcode error: %@", e.reason); }
 }
 // Same path as a real press of the home button.
 static void HBGoHome(void) {
@@ -148,15 +158,20 @@ static void HBGoHome(void) {
     SpringBoard *sb = HBApp();
     if ([sb respondsToSelector:@selector(_simulateHomeButtonPress)]) [sb _simulateHomeButtonPress];
 }
+// The double-press path opened the switcher and then closed it a second later,
+// so open it directly.
 static BOOL HBOpenSwitcher(void) {
-    SBUIController *ui = HBUI();
+    SBMainSwitcherViewController *s = HBSwitcher();
     BOOL ok = NO;
+    @try { if ([s respondsToSelector:@selector(activateSwitcherNoninteractively)]) ok = [s activateSwitcherNoninteractively]; }
+    @catch (NSException *e) { ok = NO; }
+    HBLog(@"activateSwitcherNoninteractively -> %d", ok);
+    if (ok || HBSwitcherVisible()) return YES;
+    SBUIController *ui = HBUI();
     @try { if ([ui respondsToSelector:@selector(handleHomeButtonDoublePressDown)]) ok = [ui handleHomeButtonDoublePressDown]; }
     @catch (NSException *e) { ok = NO; }
     HBLog(@"handleHomeButtonDoublePressDown -> %d", ok);
-    if (ok || HBSwitcherVisible()) return YES;
-    SBMainSwitcherViewController *s = HBSwitcher();
-    return [s respondsToSelector:@selector(activateSwitcherNoninteractively)] && [s activateSwitcherNoninteractively];
+    return ok;
 }
 static NSArray *HBRecentIDs(void) {
     Class c = NSClassFromString(@"SBAppSwitcherModel");
@@ -478,6 +493,15 @@ typedef NS_ENUM(NSInteger, HBContext) { HBContextApp, HBContextHome, HBContextLo
 
 // =============================================================================
 #pragma mark - Hooks
+
+// Diagnostics: log who closes the app switcher (it closed by itself in 1.0.2).
+%hook SBMainSwitcherViewController
+- (BOOL)_dismissSwitcherNoninteractivelyWithSource:(long long)source {
+    NSArray *st = [NSThread callStackSymbols];
+    HBLog(@"switcher dismiss source %lld: %@", source, [[st subarrayWithRange:NSMakeRange(1, MIN((NSUInteger)8, st.count - 1))] componentsJoinedByString:@" | "]);
+    return %orig;
+}
+%end
 
 static BOOL HBIsCCGesture(SBControlCenterController *cc, id gr) {
     @try { return gr && gr == [cc valueForKey:@"_controlCenterGestureRecognizer"]; }

@@ -29,11 +29,6 @@ void MGMediaCommand(int command);   // 2 play/pause, 4 next, 5 previous
 void MGNowPlaying(void (^done)(NSString *title, NSString *artist, UIImage *art, BOOL playing));
 int MGBatteryPercent(void);
 
-// ---- big lock-screen clock (date above time) -------------------------------------
-@interface MGClockView : UIView
-+ (CGFloat)preferredHeight;
-@end
-
 // ---- Control Center -------------------------------------------------------------
 @interface MGControlCenter : NSObject
 + (instancetype)shared;
