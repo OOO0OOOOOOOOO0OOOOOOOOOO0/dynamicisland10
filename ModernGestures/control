@@ -1,0 +1,11 @@
+Package: com.claude.moderngestures
+Name: Gestes modernes (iOS 10)
+Version: 1.0.0
+Architecture: iphoneos-arm
+Description: Recent iOS gestures on iOS 10: swipe down from the top-right corner for Control Center, from the top-left or middle for the lock screen / Notification Center.
+Maintainer: OOO0OOOOOOOOO0OOOOOOOOOO0
+Author: OOO0OOOOOOOOO0OOOOOOOOOO0
+Section: Tweaks
+Depends: mobilesubstrate, firmware (>= 10.0)
+Depiction: https://ooo0ooooooooo0oooooooooo0.github.io/dynamicisland10/depiction/ModernGestures/
+Homepage: https://ooo0ooooooooo0oooooooooo0.github.io/dynamicisland10/

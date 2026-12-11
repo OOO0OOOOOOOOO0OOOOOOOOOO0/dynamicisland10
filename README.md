@@ -6,6 +6,8 @@ Une Dynamic Island animée pour les iPhone 64 bits sous **iOS 10** (jailbreak + 
 
 **Source Cydia :** `https://ooo0ooooooooo0oooooooooo0.github.io/dynamicisland10/`
 
+> Astuce : l'adresse mélange des « o » et des zéros. Ouvrez le site dans Safari sur l'iPhone et utilisez le bouton « Ajouter à Cydia » ou « Copier » plutôt que de la taper.
+
 ## Fonctions
 
 - **Chronomètre en direct** : lancé dans l'app Horloge, le temps défile dans l'île, partout (même sur l'écran verrouillé). Pause et remise à zéro sont détectées.
@@ -29,8 +31,9 @@ Compatibilité : iOS 10.0 → 10.3.3, arm64 (iPhone 5s, 6, 6s, SE, 7). Testé su
 | Volume Pill (iOS 10) | `VolumePill/` | Remplace le carré de volume par une fine pilule en verre près des boutons (style iOS 17). Toucher pour l'élargir, glisser pour régler. |
 | Lock Screen Moderne (iOS 10) | `ModernLock/` | Grande horloge épaisse avec la date au-dessus, notifications empilées en bas de l'écran verrouillé. |
 | Glass Dock & Folders (iOS 10) | `GlassDock/` | Dock flottant arrondi en verre sans libellés, dossiers en verre dépoli. |
+| Gestes modernes (iOS 10) | `ModernGestures/` | Glisser depuis le coin haut droit ouvre le Centre de contrôle ; depuis la gauche ou le milieu, l'écran verrouillé / Centre de notifications. |
 
-Ces trois tweaks sont nouveaux : installez-les un par un. En cas de problème, maintenez « volume + » pendant le respring (mode sans échec de Substrate) puis supprimez le paquet.
+Volume Pill, Lock Screen Moderne et Glass Dock & Folders sont testés sur iPhone 5s (iOS 10.3.1). Gestes modernes est nouveau. Installez les tweaks un par un. En cas de problème, maintenez « volume + » pendant le respring (mode sans échec de Substrate) puis supprimez le paquet.
 
 ## Compiler
 

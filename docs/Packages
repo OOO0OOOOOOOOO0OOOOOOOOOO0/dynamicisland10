@@ -32,6 +32,23 @@ MD5sum: 756d216f90f6900d9aa2db357df7d6e5
 SHA1: bb4d7623bfe10e1b7bdcddb515632d63ad442890
 SHA256: 4e0c253107064b62f3acc31df58565545ce70e129e48a3c871d6058cfaf52b33
 
+Package: com.claude.moderngestures
+Name: Gestes modernes (iOS 10)
+Version: 1.0.0
+Architecture: iphoneos-arm
+Description: Recent iOS gestures on iOS 10: swipe down from the top-right corner for Control Center, from the top-left or middle for the lock screen / Notification Center.
+Maintainer: OOO0OOOOOOOOO0OOOOOOOOOO0
+Author: OOO0OOOOOOOOO0OOOOOOOOOO0
+Section: Tweaks
+Depends: mobilesubstrate, firmware (>= 10.0)
+Depiction: https://ooo0ooooooooo0oooooooooo0.github.io/dynamicisland10/depiction/ModernGestures/
+Homepage: https://ooo0ooooooooo0oooooooooo0.github.io/dynamicisland10/
+Filename: ./debs/com.claude.moderngestures_1.0.0_iphoneos-arm.deb
+Size: 4108
+MD5sum: eaf031e708f03290b615426ff8691070
+SHA1: f1a96ded255f0aae888eb34332ce29083f99131f
+SHA256: 40253a8f53da60d8495b994e9f6c65602b4ca512198ccfdb8ab8516de572ccef
+
 Package: com.claude.modernlock
 Name: Lock Screen Moderne (iOS 10)
 Version: 1.0.0
