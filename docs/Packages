@@ -11,7 +11,58 @@ Depiction: https://ooo0ooooooooo0oooooooooo0.github.io/dynamicisland10/depiction
 Homepage: https://ooo0ooooooooo0oooooooooo0.github.io/dynamicisland10/
 Filename: ./debs/com.claude.dynamicisland10_2.0.0_iphoneos-arm.deb
 Size: 34744
-MD5sum: 749d872420b528c8fad12eb9bf4f7c3d
-SHA1: c56d314846b5d57a5acfefeab52bab7d53928746
-SHA256: 523927533b660ff9779a5b24096afda48cd7f0da1bb3b0541598a0f60a9a46c5
+MD5sum: 7c783f6aa316505d897e3d1ff3b7120b
+SHA1: 164dc9dc2553dba44757053c199b93e19233ec53
+SHA256: 79f2a2592e66ae27642cda7635ab541929909f66de10016a33b8d24e9dc5cd7e
+
+Package: com.claude.glassdock
+Name: Glass Dock & Folders (iOS 10)
+Version: 1.0.0
+Architecture: iphoneos-arm
+Description: Floating rounded glass dock without icon labels, and frosted glass folders.
+Maintainer: OOO0OOOOOOOOO0OOOOOOOOOO0
+Author: OOO0OOOOOOOOO0OOOOOOOOOO0
+Section: Tweaks
+Depends: mobilesubstrate, firmware (>= 10.0)
+Depiction: https://ooo0ooooooooo0oooooooooo0.github.io/dynamicisland10/depiction/GlassDock/
+Homepage: https://ooo0ooooooooo0oooooooooo0.github.io/dynamicisland10/
+Filename: ./debs/com.claude.glassdock_1.0.0_iphoneos-arm.deb
+Size: 6886
+MD5sum: 756d216f90f6900d9aa2db357df7d6e5
+SHA1: bb4d7623bfe10e1b7bdcddb515632d63ad442890
+SHA256: 4e0c253107064b62f3acc31df58565545ce70e129e48a3c871d6058cfaf52b33
+
+Package: com.claude.modernlock
+Name: Lock Screen Moderne (iOS 10)
+Version: 1.0.0
+Architecture: iphoneos-arm
+Description: Modern lock screen for iOS 10: big bold clock with the date above it, notifications stacked at the bottom.
+Maintainer: OOO0OOOOOOOOO0OOOOOOOOOO0
+Author: OOO0OOOOOOOOO0OOOOOOOOOO0
+Section: Tweaks
+Depends: mobilesubstrate, firmware (>= 10.0)
+Depiction: https://ooo0ooooooooo0oooooooooo0.github.io/dynamicisland10/depiction/ModernLock/
+Homepage: https://ooo0ooooooooo0oooooooooo0.github.io/dynamicisland10/
+Filename: ./debs/com.claude.modernlock_1.0.0_iphoneos-arm.deb
+Size: 8798
+MD5sum: afe5f0406e1d0e84eba24c9c129d79d7
+SHA1: d53dc8f5aca62139eb1d5c1435734bfa65dac17e
+SHA256: d506cb8721578c0c4617179f82d033f6a4b3d4e9e610bae9460f851f72ece236
+
+Package: com.claude.volumepill
+Name: Volume Pill (iOS 10)
+Version: 1.0.0
+Architecture: iphoneos-arm
+Description: iOS 17 style volume indicator: a slim glass pill next to the volume buttons, drag it to change the volume.
+Maintainer: OOO0OOOOOOOOO0OOOOOOOOOO0
+Author: OOO0OOOOOOOOO0OOOOOOOOOO0
+Section: Tweaks
+Depends: mobilesubstrate, firmware (>= 10.0)
+Depiction: https://ooo0ooooooooo0oooooooooo0.github.io/dynamicisland10/depiction/VolumePill/
+Homepage: https://ooo0ooooooooo0oooooooooo0.github.io/dynamicisland10/
+Filename: ./debs/com.claude.volumepill_1.0.0_iphoneos-arm.deb
+Size: 11514
+MD5sum: ad1607b599a9c52e0a8223c88f1fb527
+SHA1: 72de6dcc2e48f201c731ff08997f0c3895c72c61
+SHA256: 880d866a17d5da00eeb56fb732ff08d225df331cc90fe4fc88d45dda00527311
 

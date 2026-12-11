@@ -1,0 +1,11 @@
+Package: com.claude.volumepill
+Name: Volume Pill (iOS 10)
+Version: 1.0.0
+Architecture: iphoneos-arm
+Description: iOS 17 style volume indicator: a slim glass pill next to the volume buttons, drag it to change the volume.
+Maintainer: OOO0OOOOOOOOO0OOOOOOOOOO0
+Author: OOO0OOOOOOOOO0OOOOOOOOOO0
+Section: Tweaks
+Depends: mobilesubstrate, firmware (>= 10.0)
+Depiction: https://ooo0ooooooooo0oooooooooo0.github.io/dynamicisland10/depiction/VolumePill/
+Homepage: https://ooo0ooooooooo0oooooooooo0.github.io/dynamicisland10/

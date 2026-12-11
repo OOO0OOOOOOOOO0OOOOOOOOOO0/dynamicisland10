@@ -22,6 +22,16 @@ Une Dynamic Island animée pour les iPhone 64 bits sous **iOS 10** (jailbreak + 
 
 Compatibilité : iOS 10.0 → 10.3.3, arm64 (iPhone 5s, 6, 6s, SE, 7). Testé sur iPhone 5s, iOS 10.3.1, doubleH3lix.
 
+## Autres tweaks de la source
+
+| Paquet | Dossier | Ce qu'il fait |
+| --- | --- | --- |
+| Volume Pill (iOS 10) | `VolumePill/` | Remplace le carré de volume par une fine pilule en verre près des boutons (style iOS 17). Toucher pour l'élargir, glisser pour régler. |
+| Lock Screen Moderne (iOS 10) | `ModernLock/` | Grande horloge épaisse avec la date au-dessus, notifications empilées en bas de l'écran verrouillé. |
+| Glass Dock & Folders (iOS 10) | `GlassDock/` | Dock flottant arrondi en verre sans libellés, dossiers en verre dépoli. |
+
+Ces trois tweaks sont nouveaux : installez-les un par un. En cas de problème, maintenez « volume + » pendant le respring (mode sans échec de Substrate) puis supprimez le paquet.
+
 ## Compiler
 
 Prérequis : [Theos](https://theos.dev), le SDK `iPhoneOS10.3.sdk` dans `$THEOS/sdks`, et `ldid`.
@@ -30,7 +40,7 @@ Prérequis : [Theos](https://theos.dev), le SDK `iPhoneOS10.3.sdk` dans `$THEOS/
 THEOS=~/theos tools/build-repo.sh
 ```
 
-Le script compile le tweak, fabrique le `.deb` dans `docs/debs/` et régénère l'index Cydia (`Packages`, `Packages.gz`, `Packages.bz2`). Il suffit ensuite de pousser sur `main` : GitHub Pages sert le dossier `docs/`.
+Le script compile tous les tweaks (la racine + chaque dossier qui contient un `control`), fabrique les `.deb` dans `docs/debs/` et régénère l'index Cydia (`Packages`, `Packages.gz`, `Packages.bz2`). Il suffit ensuite de pousser sur `main` : GitHub Pages sert le dossier `docs/`.
 
 ### Pièges d'une toolchain récente avec iOS 10
 

@@ -1,0 +1,11 @@
+Package: com.claude.glassdock
+Name: Glass Dock & Folders (iOS 10)
+Version: 1.0.0
+Architecture: iphoneos-arm
+Description: Floating rounded glass dock without icon labels, and frosted glass folders.
+Maintainer: OOO0OOOOOOOOO0OOOOOOOOOO0
+Author: OOO0OOOOOOOOO0OOOOOOOOOO0
+Section: Tweaks
+Depends: mobilesubstrate, firmware (>= 10.0)
+Depiction: https://ooo0ooooooooo0oooooooooo0.github.io/dynamicisland10/depiction/GlassDock/
+Homepage: https://ooo0ooooooooo0oooooooooo0.github.io/dynamicisland10/
