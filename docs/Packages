@@ -66,6 +66,23 @@ MD5sum: add3ee9d196d3c96058175124fabb26a
 SHA1: b60ae7b162dee16ed5c091c3c67198b7a9b096b4
 SHA256: 26a0835357a0435bfdc2f8fa890a364042955f1ee32410a4c660c360c6d974dc
 
+Package: com.claude.ios26pack
+Name: iOS 26 Pack (iOS 10)
+Version: 1.0.0
+Architecture: iphoneos-arm
+Description: Every tweak in one install: Dynamic Island, Volume Pill, modern Lock Screen, Glass Dock & Folders, modern gestures (Control Center, lock screen), Home Bar and battery percentage.
+Maintainer: OOO0OOOOOOOOO0OOOOOOOOOO0
+Author: OOO0OOOOOOOOO0OOOOOOOOOO0
+Section: Tweaks
+Depends: firmware (>= 10.0), com.claude.dynamicisland10 (>= 2.0.0), com.claude.volumepill (>= 1.0.0), com.claude.modernlock (>= 1.0.0), com.claude.glassdock (>= 1.0.0), com.claude.moderngestures (>= 2.1.0), com.claude.homebar (>= 1.0.3), com.claude.batterypercent (>= 1.0.0)
+Depiction: https://ooo0ooooooooo0oooooooooo0.github.io/dynamicisland10/
+Homepage: https://ooo0ooooooooo0oooooooooo0.github.io/dynamicisland10/
+Filename: ./debs/com.claude.ios26pack_1.0.0_iphoneos-arm.deb
+Size: 792
+MD5sum: 2c29b4981f3bba9ebd36b0b579afa537
+SHA1: 3b2eb081faa56af6e8feccdefc75a210ed326516
+SHA256: 34a70b3a7e741e6cc498298c149f8d692866ef659f97b921ad0738be25a7ea9e
+
 Package: com.claude.moderngestures
 Name: Gestes modernes (iOS 10)
 Version: 2.1.0

@@ -1,0 +1,11 @@
+Package: com.claude.ios26pack
+Name: iOS 26 Pack (iOS 10)
+Version: 1.0.0
+Architecture: iphoneos-arm
+Description: Every tweak in one install: Dynamic Island, Volume Pill, modern Lock Screen, Glass Dock & Folders, modern gestures (Control Center, lock screen), Home Bar and battery percentage.
+Maintainer: OOO0OOOOOOOOO0OOOOOOOOOO0
+Author: OOO0OOOOOOOOO0OOOOOOOOOO0
+Section: Tweaks
+Depends: firmware (>= 10.0), com.claude.dynamicisland10 (>= 2.0.0), com.claude.volumepill (>= 1.0.0), com.claude.modernlock (>= 1.0.0), com.claude.glassdock (>= 1.0.0), com.claude.moderngestures (>= 2.1.0), com.claude.homebar (>= 1.0.3), com.claude.batterypercent (>= 1.0.0)
+Depiction: https://ooo0ooooooooo0oooooooooo0.github.io/dynamicisland10/
+Homepage: https://ooo0ooooooooo0oooooooooo0.github.io/dynamicisland10/
