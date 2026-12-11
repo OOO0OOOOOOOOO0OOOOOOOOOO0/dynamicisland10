@@ -1,3 +1,20 @@
+Package: com.claude.batterypercent
+Name: Batterie % (iOS 10)
+Version: 1.0.0
+Architecture: iphoneos-arm
+Description: Battery percentage inside the status bar battery icon, like recent iOS. Green while charging, yellow in Low Power Mode, red at 20% and below.
+Maintainer: OOO0OOOOOOOOO0OOOOOOOOOO0
+Author: OOO0OOOOOOOOO0OOOOOOOOOO0
+Section: Tweaks
+Depends: mobilesubstrate, firmware (>= 10.0)
+Depiction: https://ooo0ooooooooo0oooooooooo0.github.io/dynamicisland10/depiction/BatteryPercent/
+Homepage: https://ooo0ooooooooo0oooooooooo0.github.io/dynamicisland10/
+Filename: ./debs/com.claude.batterypercent_1.0.0_iphoneos-arm.deb
+Size: 5962
+MD5sum: 9dc211de88019c3625d46c67434da67e
+SHA1: b1982297225b58cd326d5a5f8abf9474e7460a06
+SHA256: c0b90e502f324d82acb1f6ec010a9cd6d4c478fd4877ecf01ee7b4b152db36c5
+
 Package: com.claude.dynamicisland10
 Name: Dynamic Island (iOS 10)
 Version: 2.0.0
@@ -31,6 +48,23 @@ Size: 6886
 MD5sum: 756d216f90f6900d9aa2db357df7d6e5
 SHA1: bb4d7623bfe10e1b7bdcddb515632d63ad442890
 SHA256: 4e0c253107064b62f3acc31df58565545ce70e129e48a3c871d6058cfaf52b33
+
+Package: com.claude.homebar
+Name: Home Bar (iOS 10)
+Version: 1.0.0
+Architecture: iphoneos-arm
+Description: iPhone X home indicator on iOS 10: swipe up on the bar to go home, swipe up and hold for the app switcher, swipe sideways to switch apps. Works in apps, on the home screen and on the lock screen.
+Maintainer: OOO0OOOOOOOOO0OOOOOOOOOO0
+Author: OOO0OOOOOOOOO0OOOOOOOOOO0
+Section: Tweaks
+Depends: mobilesubstrate, firmware (>= 10.0), com.claude.moderngestures
+Depiction: https://ooo0ooooooooo0oooooooooo0.github.io/dynamicisland10/depiction/HomeBar/
+Homepage: https://ooo0ooooooooo0oooooooooo0.github.io/dynamicisland10/
+Filename: ./debs/com.claude.homebar_1.0.0_iphoneos-arm.deb
+Size: 12674
+MD5sum: 8915fad02468638af8c0aeb6be7cec12
+SHA1: dd9e1d070f48593023d7e2d232616f1aec6b52aa
+SHA256: 9641339df2b67324ce55e4f32a60c43b5bbd38ce99bb14e783ed9a7035a5932c
 
 Package: com.claude.moderngestures
 Name: Gestes modernes (iOS 10)

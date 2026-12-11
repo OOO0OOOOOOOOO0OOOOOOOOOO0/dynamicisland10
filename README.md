@@ -31,9 +31,11 @@ Compatibilité : iOS 10.0 → 10.3.3, arm64 (iPhone 5s, 6, 6s, SE, 7). Testé su
 | Volume Pill (iOS 10) | `VolumePill/` | Remplace le carré de volume par une fine pilule en verre près des boutons (style iOS 17). Toucher pour l'élargir, glisser pour régler. |
 | Lock Screen Moderne (iOS 10) | `ModernLock/` | Grande horloge épaisse avec la date au-dessus, notifications empilées en bas de l'écran verrouillé. |
 | Glass Dock & Folders (iOS 10) | `GlassDock/` | Dock flottant arrondi en verre sans libellés, dossiers en verre dépoli. |
+| Home Bar (iOS 10) | `HomeBar/` | La barre de l'iPhone X : glisser = accueil, glisser et maintenir = multitâche, glisser sur le côté = changer d'app. Dans les apps, sur l'accueil et sur l'écran verrouillé. Dépend de Gestes modernes (Centre de contrôle en haut à droite). |
+| Batterie % (iOS 10) | `BatteryPercent/` | Le pourcentage dans l'icône de batterie (vert en charge, jaune en économie d'énergie, rouge ≤ 20 %). |
 | Gestes modernes (iOS 10) | `ModernGestures/` | Glisser depuis le coin haut droit ouvre le Centre de contrôle ; depuis la gauche ou le milieu, l'écran verrouillé / Centre de notifications. |
 
-Volume Pill, Lock Screen Moderne et Glass Dock & Folders sont testés sur iPhone 5s (iOS 10.3.1). Gestes modernes est nouveau. Installez les tweaks un par un. En cas de problème, maintenez « volume + » pendant le respring (mode sans échec de Substrate) puis supprimez le paquet.
+Volume Pill, Lock Screen Moderne et Glass Dock & Folders sont testés sur iPhone 5s (iOS 10.3.1). Gestes modernes aussi. Home Bar et Batterie % sont nouveaux. Installez les tweaks un par un. En cas de problème, maintenez « volume + » pendant le respring (mode sans échec de Substrate) puis supprimez le paquet.
 
 ## Compiler
 

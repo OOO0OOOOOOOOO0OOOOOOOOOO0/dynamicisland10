@@ -1,0 +1,11 @@
+Package: com.claude.batterypercent
+Name: Batterie % (iOS 10)
+Version: 1.0.0
+Architecture: iphoneos-arm
+Description: Battery percentage inside the status bar battery icon, like recent iOS. Green while charging, yellow in Low Power Mode, red at 20% and below.
+Maintainer: OOO0OOOOOOOOO0OOOOOOOOOO0
+Author: OOO0OOOOOOOOO0OOOOOOOOOO0
+Section: Tweaks
+Depends: mobilesubstrate, firmware (>= 10.0)
+Depiction: https://ooo0ooooooooo0oooooooooo0.github.io/dynamicisland10/depiction/BatteryPercent/
+Homepage: https://ooo0ooooooooo0oooooooooo0.github.io/dynamicisland10/
