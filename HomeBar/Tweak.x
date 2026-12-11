@@ -50,6 +50,16 @@
 @interface SBControlCenterController : UIViewController
 - (BOOL)isPresented;
 @end
+@interface NSObject (HBModernCC)
++ (instancetype)shared;
+- (BOOL)visible;
+- (void)dismissAnimated:(BOOL)animated;
+@end
+static id HBModernCC(void) {      // the Control Center of "Gestes modernes" 2, if open
+    Class c = NSClassFromString(@"MGControlCenter");
+    id cc = [c respondsToSelector:@selector(shared)] ? [c shared] : nil;
+    return ([cc respondsToSelector:@selector(visible)] && [cc visible]) ? cc : nil;
+}
 @interface UIWindow (HomeBar)
 - (void)_setSecure:(BOOL)secure;
 @end
@@ -141,7 +151,7 @@ static UIWindow *HBMakeWindow(CGRect frame, CGFloat level) {
 // =============================================================================
 #pragma mark - Controller
 
-typedef NS_ENUM(NSInteger, HBContext) { HBContextApp, HBContextHome, HBContextLocked, HBContextSwitcher };
+typedef NS_ENUM(NSInteger, HBContext) { HBContextApp, HBContextHome, HBContextLocked, HBContextSwitcher, HBContextControlCenter };
 
 @interface HBController : NSObject
 + (instancetype)shared;
@@ -307,7 +317,8 @@ typedef NS_ENUM(NSInteger, HBContext) { HBContextApp, HBContextHome, HBContextLo
     _switcherFired = NO;
     _orient = HBOrientation();
     _appAtStart = HBFrontAppID();
-    if (HBLocked()) _ctx = HBContextLocked;
+    if (HBModernCC()) _ctx = HBContextControlCenter;
+    else if (HBLocked()) _ctx = HBContextLocked;
     else if (HBSwitcherVisible()) _ctx = HBContextSwitcher;
     else if (_appAtStart) _ctx = HBContextApp;
     else _ctx = HBContextHome;
@@ -377,6 +388,11 @@ typedef NS_ENUM(NSInteger, HBContext) { HBContextApp, HBContextHome, HBContextLo
             } duration:0.35 delayFade:0.25];
             return;
         }
+    }
+    if (home && _ctx == HBContextControlCenter) {
+        HBLog(@"swipe up -> close Control Center");
+        [HBModernCC() dismissAnimated:YES];
+        return;
     }
     if (home) {
         HBLog(@"swipe up -> home (context %ld)", (long)_ctx);

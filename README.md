@@ -33,7 +33,7 @@ Compatibilité : iOS 10.0 → 10.3.3, arm64 (iPhone 5s, 6, 6s, SE, 7). Testé su
 | Glass Dock & Folders (iOS 10) | `GlassDock/` | Dock flottant arrondi en verre sans libellés, dossiers en verre dépoli. |
 | Home Bar (iOS 10) | `HomeBar/` | La barre de l'iPhone X : glisser = accueil, glisser et maintenir = multitâche, glisser sur le côté = changer d'app. Dans les apps, sur l'accueil et sur l'écran verrouillé. Dépend de Gestes modernes (Centre de contrôle en haut à droite). |
 | Batterie % (iOS 10) | `BatteryPercent/` | Le pourcentage dans l'icône de batterie (vert en charge, jaune en économie d'énergie, rouge ≤ 20 %). |
-| Gestes modernes (iOS 10) | `ModernGestures/` | Glisser depuis le coin haut droit ouvre le Centre de contrôle ; depuis la gauche ou le milieu, l'écran verrouillé / Centre de notifications. |
+| Gestes modernes (iOS 10) | `ModernGestures/` | 2.0 : en haut à droite, un vrai Centre de contrôle façon iOS récents (connexions, musique, luminosité, volume, rotation, économie d'énergie, Ne pas déranger, Night Shift, lampe, raccourcis) ; en haut à gauche, le Centre de notifications avec l'aspect de l'écran verrouillé (fond, grande horloge, notifications). |
 
 Volume Pill, Lock Screen Moderne et Glass Dock & Folders sont testés sur iPhone 5s (iOS 10.3.1). Gestes modernes aussi. Home Bar et Batterie % sont nouveaux. Installez les tweaks un par un. En cas de problème, maintenez « volume + » pendant le respring (mode sans échec de Substrate) puis supprimez le paquet.
 
